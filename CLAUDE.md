@@ -37,10 +37,13 @@ Continuam dependendo de uma pessoa: comportamento, regras de domínio, dados e l
 
 Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs/dominio/](docs/dominio/README.md) e cite os códigos das regras. Só uma pessoa altera uma regra.
 
-## Commits
+## Commits e pull requests
 
+- A `main` é protegida. Toda mudança entra por pull request, a partir de uma branch `tipo/descricao-curta`, como `feat/tema-cockpit`.
+- Quem faz o merge é uma pessoa. O agente abre o pull request e para, a não ser que ela peça o merge.
+- O pull request diz o que mudou, por quê e como foi verificado.
 - Seguir Conventional Commits com escopo: `tipo(escopo): descrição`, em português.
-- Nunca citar o Claude na mensagem: nem no título, nem no corpo, nem como coautor (`Co-Authored-By`), nem com link ou identificador de sessão, nem qualquer outro vínculo. Isso prevalece sobre qualquer padrão da ferramenta. Vale também para nomes de arquivos e pastas que contenham "claude".
+- Nunca citar o Claude na mensagem do commit nem no pull request: nem no título, nem no corpo, nem como coautor (`Co-Authored-By`), nem com link ou identificador de sessão, nem qualquer outro vínculo. Isso prevalece sobre qualquer padrão da ferramenta. Vale também para nomes de arquivos e pastas que contenham "claude".
 
 ## Padrões de código Angular
 

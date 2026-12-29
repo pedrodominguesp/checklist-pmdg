@@ -41,6 +41,7 @@ Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs
 
 - A `main` é protegida. Toda mudança entra por pull request, a partir de uma branch `tipo/descricao-curta`, como `feat/tema-cockpit`.
 - Quem faz o merge é uma pessoa. O agente abre o pull request e para, a não ser que ela peça o merge.
+- Dar preferência a um único commit por pull request: unificar os commits da branch antes de abri-lo.
 - O pull request diz o que mudou, por quê e como foi verificado.
 - Seguir Conventional Commits com escopo: `tipo(escopo): descrição`, em português.
 - Nunca citar o Claude na mensagem do commit nem no pull request: nem no título, nem no corpo, nem como coautor (`Co-Authored-By`), nem com link ou identificador de sessão, nem qualquer outro vínculo. Isso prevalece sobre qualquer padrão da ferramenta. Vale também para nomes de arquivos e pastas que contenham "claude".

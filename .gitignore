@@ -11,3 +11,23 @@ coverage/
 .env*
 !.env.example
 .claude/settings.local.json
+
+# Angular
+/tmp
+/out-tsc
+/bazel-out
+npm-debug.log
+yarn-error.log
+__screenshots__/
+
+# Editores e sistema
+.idea/
+*.sublime-workspace
+.history/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

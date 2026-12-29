@@ -51,6 +51,25 @@ O uso de IA segue as recomendações de [angular.dev/ai](https://angular.dev/ai)
 
 ---
 
+## Versão Angular
+
+**A migração está em andamento.** A versão Angular ainda tem só a base: a identificação do checklist, o aviso de simulação e a troca entre os temas escuro e claro. Nenhuma função do checklist foi portada. Para voar, use o `737-800.html`.
+
+Requer Node.js `^22.22.3`, `^24.15.0` ou `26.0.0` em diante, a exigência do Angular 22 instalado.
+
+| Para | Comando |
+|---|---|
+| Instalar as dependências | `npm ci` |
+| Executar em http://localhost:4200 | `npm start` |
+| Rodar os testes unitários, acompanhando as mudanças | `npm test` |
+| Rodar os testes unitários uma vez | `npm test -- --watch=false` |
+| Verificar o código com o ESLint | `npm run lint` |
+| Gerar a aplicação em `dist/` | `npm run build` |
+
+A interface usa o [PO-UI](https://po-ui.io) 22 como design system, com o tema próprio **cockpit**, em [src/app/theme/](src/app/theme/). As versões do PO-UI são fixas, para que uma mudança visual não entre sem revisão. Os testes unitários comparam textos e cores com o `737-800.html`.
+
+---
+
 ## O checklist
 
 - 15 fases de voo, mais a arremetida
@@ -60,13 +79,13 @@ O uso de IA segue as recomendações de [angular.dev/ai](https://angular.dev/ai)
 - Leitura em voz alta e atalhos de teclado, listados no rodapé da página
 - Ajuda por item, com um prompt pronto para levar ao ChatGPT
 
-### Usar
+### Usar a versão HTML
 
 Abra `737-800.html` no navegador. Não precisa instalar nada. SimBrief e METAR precisam de internet; o resto funciona sem conexão.
 
-### Testar
+### Testar a versão HTML
 
-Requer Node.js 22 ou mais novo e Chrome ou Edge. Não há dependências para instalar.
+Requer Node.js 22 ou mais novo e Chrome ou Edge. Estes testes não precisam de dependências instaladas.
 
 ```
 node --test testes/interface.test.js

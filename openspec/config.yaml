@@ -1,0 +1,27 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Escrever todos os artefatos em português.
+  A primeira versão Angular reproduz exatamente o comportamento do 737-800.html. Não corrigir nem melhorar comportamento durante a migração.
+  Antes de escrever um artefato, ler em docs/dominio/ o domain carrier de cada área envolvida e docs/duvidas-em-aberto.md.
+  Não decidir o que ninguém definiu. Registrar em docs/duvidas-em-aberto.md, apontar quem responde e manter a dúvida visível no artefato.
+  Se um artefato e um domain carrier divergirem, parar e perguntar.
+
+rules:
+  proposal:
+    - Listar os domain carriers envolvidos e o que fica fora do escopo.
+  specs:
+    - Citar em cada requisito o código da regra do domain carrier que o origina, por exemplo SB-03.
+    - Incluir cenários de falha, não só o caminho feliz.
+  design:
+    - Manter os dados e limites do 737 separados da lógica.
+  tasks:
+    - Marcar como BLOQUEADA a tarefa que depende de uma dúvida aberta que bloqueia a migração.
+    - Incluir em cada área a verificação de paridade com o HTML.
+
+operations:
+  apply:
+    guidance:
+      - Ao encontrar um caso sem regra, registrar a dúvida e não implementar uma suposição.
+      - Ao terminar, listar as dúvidas abertas que o trabalho tocou.

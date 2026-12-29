@@ -43,6 +43,7 @@ O resultado está em [docs/duvidas-em-aberto.md](docs/duvidas-em-aberto.md): cad
 | Boas práticas do Angular | Padrões de código lidos em toda sessão | [best-practices.md](best-practices.md) |
 | [Skills do Angular](https://github.com/angular/skills) | Orientação oficial para gerar código Angular atual | [.claude/skills/](.claude/skills/), com versão fixada em [skills-lock.json](skills-lock.json) |
 | MCP do Angular CLI | Dá ao agente acesso à documentação e aos comandos do Angular | [.mcp.json](.mcp.json) |
+| MCP do [PO-UI](https://po-ui.io) | Dá ao agente a documentação, os exemplos e o guia de tema do design system | [.mcp.json](.mcp.json) |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Especificação antes do código | [openspec/](openspec/) |
 | Domain carriers | Regras de domínio de cada área, escritas antes da especificação | [docs/dominio/](docs/dominio/README.md) |
 

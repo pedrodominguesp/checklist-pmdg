@@ -4,9 +4,10 @@ Nenhuma tarefa está bloqueada por dúvida aberta. Código e testes em inglês; 
 
 ## 1. Projeto Angular
 
-- [ ] 1.1 Gerar o projeto em pasta temporária com as opções do design e copiar para a raiz, sem `README.md` e `.gitignore`. Verificar: nenhum arquivo já versionado foi alterado e a lista de arquivos copiados está completa.
-- [ ] 1.2 Acrescentar ao `.gitignore` as linhas que faltam. Verificar: `_local/`, `node_modules/` e `dist/` continuam ignorados.
-- [ ] 1.3 Instalar as dependências. Verificar: `package-lock.json` criado e `npx ng build` conclui sem erros.
+- [ ] 1.1 Confirmar que os servidores MCP `po-ui` e `angular-cli` estão disponíveis na sessão e ler, no `po-ui`, os guias `getting-started` e `theme-service`. Verificar: os dois respondem; se algum não responder, parar e avisar.
+- [ ] 1.2 Gerar o projeto em pasta temporária com as opções do design e copiar para a raiz, sem `README.md` e `.gitignore`. Verificar: nenhum arquivo já versionado foi alterado e a lista de arquivos copiados está completa.
+- [ ] 1.3 Acrescentar ao `.gitignore` as linhas que faltam. Verificar: `_local/`, `node_modules/` e `dist/` continuam ignorados.
+- [ ] 1.4 Instalar as dependências. Verificar: `package-lock.json` criado e `npx ng build` conclui sem erros.
 
 ## 2. Verificações automáticas
 
@@ -16,11 +17,10 @@ Nenhuma tarefa está bloqueada por dúvida aberta. Código e testes em inglês; 
 ## 3. PO-UI e tema cockpit
 
 - [ ] 3.1 Instalar o PO-UI com versão fixa e ajustar o limite de tamanho. Verificar: `npx ng build` passa, sem `zone.js` na aplicação gerada, e o tamanho é informado.
-- [ ] 3.2 Acrescentar o MCP do PO-UI ao `.mcp.json`. Verificar: o servidor inicia e responde a uma consulta sobre o `po-button`.
-- [ ] 3.3 Criar o tema cockpit, escuro e claro, e aplicá-lo ao iniciar. Verificar: testes de unidade comparam as cores do escuro com as do `737-800.html` e cobrem o escuro como padrão.
-- [ ] 3.4 Criar o botão de troca de tema e guardar a escolha. Verificar: testes de unidade cobrem troca, escolha guardada e valor inválido.
-- [ ] 3.5 Conferir os dois temas em componentes reais. Verificar: em uma página temporária, botão, campo, seletor e janela usam as cores do cockpit e respondem a cliques; capturas de tela apresentadas e página removida.
-- [ ] 3.6 Conferir o primeiro acesso com o sistema em modo claro e com o armazenamento do navegador bloqueado. Verificar: abre escuro nos dois casos, a troca funciona e não há erro no console.
+- [ ] 3.2 Criar o tema cockpit, escuro e claro, e aplicá-lo ao iniciar. Verificar: testes de unidade comparam as cores do escuro com as do `737-800.html` e cobrem o escuro como padrão.
+- [ ] 3.3 Criar o botão de troca de tema e guardar a escolha. Verificar: testes de unidade cobrem troca, escolha guardada e valor inválido.
+- [ ] 3.4 Conferir os dois temas em componentes reais, consultando antes a documentação de cada um no MCP `po-ui`. Verificar: em uma página temporária, botão, campo, seletor e janela usam as cores do cockpit e respondem a cliques; capturas de tela apresentadas e página removida.
+- [ ] 3.5 Conferir o primeiro acesso com o sistema em modo claro e com o armazenamento do navegador bloqueado. Verificar: abre escuro nos dois casos, a troca funciona e não há erro no console.
 
 ## 4. Página mínima
 

@@ -11,7 +11,7 @@ A migração do `737-800.html` precisa de um projeto Angular onde cada área pos
 - Criar o botão de troca de tema, com a escolha guardada no navegador.
 - Trocar a página de exemplo do Angular por uma página mínima, com a identificação do checklist e o aviso de simulação.
 - Adotar o ESLint e testes unitários para a lógica.
-- Configurar o MCP do PO-UI no projeto.
+- Usar o MCP do PO-UI, já configurado no projeto, como fonte da documentação dos componentes e do tema.
 - Documentar no README como executar e testar.
 
 ## Capabilities
@@ -28,7 +28,7 @@ Nenhuma.
 ## Impact
 
 - **Arquivos novos:** configuração do Angular e do ESLint na raiz, `src/`, `package.json` e `package-lock.json`.
-- **Arquivos alterados:** `README.md`, `.gitignore` e `.mcp.json`.
+- **Arquivos alterados:** `README.md` e `.gitignore`.
 - **Sem alteração:** `737-800.html` e `testes/`. Os testes de tela continuam verificando só o HTML (DÚVIDA-011).
 - **Dependências:** Angular 22, PO-UI 22 e angular-eslint.
 - **Tamanho:** em um protótipo com cinco componentes do PO-UI, o carregamento inicial passou de 37 kB para 578 kB transferidos. O limite padrão do Angular precisa subir.

@@ -50,7 +50,8 @@ Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs
 - Código, testes unitários e toda a lógica 100% em inglês (DÚVIDA-017). Os textos que a pessoa lê na tela continuam em português, idênticos aos do HTML.
 - Testes unitários para a lógica e as regras de domínio, sem percentual mínimo de cobertura (DÚVIDA-011). Os valores esperados vêm do HTML e das regras de domínio, não do código que está sendo testado.
 
-- PO-UI é o design system (DÚVIDA-018). Ao criar algo na tela, siga esta ordem: componente do PO-UI; componente do PO-UI ajustado por tokens; componente próprio com os mesmos tokens. O próprio só vale para o que é animado, lúdico ou não existe no PO-UI. Consulte o MCP `po-ui` antes de concluir que não existe.
+- PO-UI é o design system (DÚVIDA-018). Ao criar algo na tela, siga esta ordem: componente do PO-UI; componente do PO-UI ajustado por tokens; componente próprio com os mesmos tokens. O próprio só vale para o que é animado, lúdico ou não existe no PO-UI.
+- Consulte o MCP `po-ui` antes de usar, ajustar ou descartar um componente do PO-UI, e antes de mexer no tema. Se ele não estiver disponível na sessão, pare e avise, em vez de seguir de memória.
 - Cores vêm sempre dos tokens do tema, nunca escritas direto no componente.
 
 Antes de escrever código Angular, use a skill `angular-developer` e a ferramenta `get_best_practices` do MCP `angular-cli`. Se o que elas disserem divergir do arquivo abaixo, registre como dúvida.

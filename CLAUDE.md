@@ -27,6 +27,10 @@ Como aplicar:
 - A primeira versão Angular reproduz exatamente o comportamento do HTML atual (DÚVIDA-001). Se algo parecer erro, não corrija: registre como dúvida.
 - Ao terminar um trabalho, liste as dúvidas abertas que ele tocou.
 
+## Regras de domínio
+
+Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs/dominio/](docs/dominio/README.md) e cite os códigos das regras. Só uma pessoa altera uma regra.
+
 ## Commits
 
 - Seguir Conventional Commits com escopo: `tipo(escopo): descrição`, em português.

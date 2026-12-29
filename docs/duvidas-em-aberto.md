@@ -4,8 +4,14 @@ Regra de uso em [CLAUDE.md](../CLAUDE.md). Só uma pessoa fecha uma dúvida. Dú
 
 ## Abertas
 
+Nenhuma delas bloqueia a migração. Nas dúvidas 012, 013 e 015, a primeira versão reproduz o comportamento atual (DÚVIDA-001).
+
 | Nº | Dúvida | Quem responde |
 |---|---|---|
+| DÚVIDA-012 | O vento no pouso, em Limites e nos avisos, usa o curso magnético do ILS, mas o METAR informa vento em relação ao norte verdadeiro. A tela de METAR usa o curso verdadeiro, e as duas podem divergir: com 170°/25 kt na 20L do plano de teste, o cruzado dá 11 kt em uma e 2 kt na outra. Corrigir depois da migração? | Responsável pelo projeto |
+| DÚVIDA-013 | Ao levar o vento do METAR para o checklist, a rajada fica de fora, e os avisos de limite não a consideram. Manter assim depois da migração? | Responsável pelo projeto |
+| DÚVIDA-014 | O HTML abre sem internet por ser um arquivo local. Publicado no GitHub Pages, o app deve abrir sem internet também? Precisa de resposta antes da publicação. | Responsável pelo projeto |
+| DÚVIDA-015 | O cruzeiro importado só aparece como FL a partir de 18.000 pés, mesmo onde a altitude de transição é menor. Manter assim depois da migração? | Responsável pelo projeto |
 | DÚVIDA-010 | Assunto de uma fase futura, detalhado em notas privadas. Não bloqueia a migração. | Responsável pelo projeto |
 
 ## Fechadas
@@ -23,3 +29,4 @@ Respondidas pelo responsável pelo projeto em 28/12/2026.
 | DÚVIDA-007 | Se o HTML não passar em AXE e WCAG AA, o que prevalece? | A paridade. A falha deve ser informada ao responsável, registrada como débito técnico e tratada depois. |
 | DÚVIDA-008 | O banco na nuvem entra na migração ou na evolução? | Na evolução. A migração mantém `localStorage`, como o HTML, pela paridade da DÚVIDA-001. |
 | DÚVIDA-009 | Qual o nome do HTML renomeado, e ele é publicado? | `pagina-inicial.html`, sem acento. Serve só de referência no repositório. |
+| DÚVIDA-011 | Os testes de paridade continuam no formato atual ou passam para o Playwright? | Continuam no formato atual por enquanto. |

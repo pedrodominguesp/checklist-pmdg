@@ -1,0 +1,13 @@
+# Arquivos privados
+_local/
+
+# Planos baixados do SimBrief podem conter dados pessoais
+simbrief-*-real.json
+
+node_modules/
+dist/
+.angular/
+coverage/
+.env*
+!.env.example
+.claude/settings.local.json

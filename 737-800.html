@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Boeing 737-800 PMDG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<style>
+/* Cores no padrão de tela de cockpit: branco = pendente, verde = feito, ciano = valor, magenta = trecho ativo, âmbar = atenção, vermelho = limite */
+:root{color-scheme:dark;--bg:#14191c;--panel:#1d2428;--line:#364046;--ink:#f3f6f6;--dim:#a9b5ba;--ok:#5fdc7c;--val:#6fdcf2;--act:#ff6be0;--amb:#ffc247;--red:#ff8078}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 B612,Verdana,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 14px}
+button{cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--val);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.w{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(16px,2.5vw)}
+
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:14px}
+header>div:first-child{flex:1 1 280px}
+h1{font-size:22px;line-height:1.2}
+header p{color:var(--dim);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools [aria-pressed=true]{background:var(--val);color:#0c2026;border-color:var(--val)}
+#ga{border-color:var(--red);color:var(--red);font-weight:700}
+#ga.hot{background:#c4291f;border-color:#c4291f;color:#fff}
+#openData.warn{border-color:var(--amb);color:var(--amb)}
+
+#sky{position:relative;height:clamp(150px,25vh,240px);background:linear-gradient(#1c4d6c,#5d8798 48%,#efb48d 86%)}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stops{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+#stops button{background:none;border:0;border-radius:0;padding:0;height:100%}
+#stops button:hover{background:#ffffff26}
+#stops button:focus-visible{outline-offset:-3px}
+#bar{height:6px;background:#0b0e10}
+#bar i{display:block;height:100%;background:var(--ok);transition:width .25s}
+
+main{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;padding-block:24px 32px;align-items:start}
+nav button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;align-items:center;justify-content:space-between;padding:8px 12px;font-size:15px}
+nav button:hover{background:var(--panel)}
+nav button span{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+nav .ok,nav .ok span{color:var(--ok)}
+nav .late span{color:var(--amb)}
+nav [aria-current]{background:var(--act)!important;color:#2a0622!important;font-weight:700}
+nav [aria-current] span{color:#2a0622!important}
+nav hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:18px}
+#phase{display:none}
+
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.1}
+.head p{color:var(--dim);margin-top:6px}
+#late{width:100%;text-align:left;border-color:var(--amb);color:var(--amb);margin-bottom:12px}
+#list h3{font-size:15px;font-weight:700;padding:22px 12px 6px;color:var(--ink)}
+#list h3.mine{color:var(--dim);font-weight:400}
+#list h3:first-child{padding-top:4px}
+.line{display:flex;align-items:center;gap:8px}
+.row{flex:1;display:flex;align-items:center;gap:14px;min-height:54px;text-align:left;background:none;border:2px solid transparent;border-bottom-color:var(--line);border-radius:0;padding:8px 12px;font-size:17px}
+.row:hover{background:var(--panel);border-color:transparent;border-bottom-color:var(--line)}
+.row svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--dim);stroke-width:2}
+.row svg path{stroke:none}
+.body{flex:1;display:block}
+.top{display:flex;align-items:baseline;gap:12px}
+.row b{font-weight:400}
+.row .call{font-weight:700}
+.row u{flex:1 1 12px;border-bottom:2px dotted #59666d;text-decoration:none}
+.row em{font-style:normal;color:var(--val);text-align:right;max-width:55%}
+.row small{display:block;font-size:14px;margin-top:3px;color:var(--dim)}
+.row .obs{color:#d3dcdf}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:5px}
+.chips i{font-style:normal;font-size:15px;font-weight:700;background:#103440;color:var(--val);border-radius:4px;padding:1px 8px;overflow-wrap:anywhere}
+.row.on b,.row.on em{color:var(--ok)}
+.row.on svg{stroke:var(--ok)}
+.row.on svg path{stroke:var(--ok);stroke-width:3}
+.row.cur{background:var(--panel);border-color:var(--ink);border-radius:6px}
+.ask{flex:none;width:44px;padding:0;border-radius:50%;color:var(--val);font-weight:700}
+#restart{margin-top:18px;width:100%}
+#log{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;color:var(--dim);font-size:15px}
+#log b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:25px}
+dialog h3{font-size:17px;margin:22px 0 8px}
+dialog p{color:var(--dim)}
+dialog label{display:block}
+dialog input,dialog select,textarea{width:100%;background:var(--bg);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+[data-f=rota]{grid-column:1/-1;height:auto}
+#help label{margin:14px 0 6px}
+textarea{height:230px;resize:vertical;font-size:15px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:end}
+.grid label{font-size:14px;color:var(--dim)}
+.grid input,.grid select{margin-top:4px;color:var(--ink);font-size:16px}
+.msgs p{border-left:4px solid var(--amb);color:var(--ink);background:var(--bg);padding:8px 12px;margin-top:8px}
+.msgs p.r{border-color:var(--red)}
+.msgs p.g{border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td small{display:block;color:var(--dim)}
+th{font-weight:700}
+.flaps :is(th,td){white-space:normal}
+.flaps :is(th,td):nth-child(2){text-align:left}
+.find2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+#wx .find2 input{text-transform:uppercase}#wx .find2 input::placeholder{text-transform:none}
+.plan{background:var(--bg);border-radius:8px;padding:14px;margin-top:12px}
+.plan .rt{font-size:24px;font-weight:700;color:var(--val)}
+.plan td{white-space:normal}
+.route,.raw{font-size:14px;color:var(--ink);overflow-wrap:anywhere;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs [aria-pressed=true]{background:var(--val);color:#0c2026;border-color:var(--val);font-weight:700}
+#wxBody>.raw{font-size:17px;font-weight:700;background:var(--bg);border-radius:6px;padding:10px 12px;margin-bottom:6px}
+#wxBody .old{color:var(--amb)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
+.tile{background:var(--bg);border-radius:6px;padding:10px 12px}
+.tile b,.tile span{display:block}.tile b{font-size:18px}.tile span{color:var(--dim);font-size:14px}
+.tile.VFR b{color:var(--ok)}.tile.MVFR b{color:var(--val)}.tile.IFR b{color:var(--red)}.tile.LIFR b{color:var(--act)}
+.two{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:center;margin:16px 0}
+.two svg{display:block;width:100%;max-height:260px}
+.rw{margin-top:10px}.rw td{white-space:normal}.rw .sel{background:#103440}
+.taf{border-bottom:1px solid var(--line);padding:10px 0}.taf p{color:var(--ink)}.taf .raw{color:var(--dim);margin-top:2px}
+.scroll{overflow-x:auto}
+.src{font-size:14px;margin-top:14px}
+@media(max-width:560px){#data .find2,.two{grid-template-columns:minmax(0,1fr)}.two svg{max-height:220px}.tiles{grid-template-columns:1fr 1fr}.hist :is(th,td){padding-inline:6px;font-size:14px}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts>*{flex:1 1 150px}
+.acts a{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:8px 14px;color:inherit;text-decoration:none;text-align:center}
+.acts a:hover{border-color:var(--dim)}
+.main{background:var(--ok)!important;border-color:var(--ok)!important;color:#06210d;font-weight:700}
+footer{position:sticky;bottom:0;background:#0b0e10;border-top:1px solid var(--line);padding-block:10px}
+footer .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+#go{min-height:54px}
+.note{color:var(--dim);font-size:14px;padding-bottom:20px}
+kbd{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+@media(hover:none){.keys{display:none}}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr);gap:0;padding-block:16px 24px}nav{display:none}#phase{display:block;width:100%}}
+@media(min-width:560px) and (max-width:899px){.find{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#sky{height:138px}header{padding-block:10px}header>div:first-child{flex-basis:100%}.row{gap:10px;padding-inline:6px;font-size:16px}.top{gap:8px}footer button{padding-inline:10px}.tools button{padding-inline:11px;font-size:15px}dialog{padding:16px}#lBody :is(th,td){padding-inline:5px;font-size:14px;white-space:normal;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w">
+  <div><h1>Boeing 737-800 PMDG</h1><p>Microsoft Flight Simulator · <span id="total"></span></p></div>
+  <div class="tools">
+    <button id="ga" title="Abrir o checklist de arremetida (G)">Arremeter</button>
+    <button id="openData" title="Velocidades, squawk, pesos e vento do seu voo (D)">Dados do voo</button>
+    <button id="openWx" title="METAR e TAF dos aeroportos do voo ou de qualquer outro (M)">METAR</button>
+    <button id="openLim" title="Limites de peso e de autoland (L)">Limites</button>
+    <button id="tips" aria-pressed="true" title="Mostrar explicação de cada item">Dicas</button>
+    <button id="voice" aria-pressed="false" title="Ler itens em voz alta">Voz</button>
+    <button id="undo">Desfazer</button>
+    <button id="reset">Novo voo</button>
+  </div>
+</header>
+<div id="sky"><svg id="art" aria-hidden="true"></svg><div id="stops" role="group" aria-label="Fases no perfil de voo"></div></div>
+<div id="bar"><i></i></div>
+<main class="w">
+  <div>
+    <div class="find">
+      <input id="q" type="search" placeholder="Buscar item, ex.: flaps" aria-label="Buscar item em todas as fases" autocomplete="off">
+      <select id="phase" aria-label="Fase do voo"></select>
+    </div>
+    <nav id="nav" aria-label="Fases do voo"></nav>
+  </div>
+  <section>
+    <div class="head"><div><h2 id="title"></h2><p id="status" role="status"></p></div><button id="clear">Limpar fase</button></div>
+    <button id="late"></button>
+    <div id="list"></div>
+    <button id="restart">Novo voo: reiniciar o checklist</button>
+    <div id="log"></div>
+  </section>
+</main>
+<div class="w note"><p class="keys"><kbd>Espaço</kbd> marca e avança · <kbd>↑</kbd> <kbd>↓</kbd> item · <kbd>←</kbd> <kbd>→</kbd> fase · <kbd>G</kbd> arremeter · <kbd>D</kbd> dados · <kbd>M</kbd> METAR · <kbd>L</kbd> limites · <kbd>H</kbd> ajuda do item · <kbd>Z</kbd> desfaz · <kbd>/</kbd> busca</p><p>Checklist próprio do 737-800, versão 1.0. Inspirado no trabalho de ElectroxSoldier. Sem vínculo com Boeing ou PMDG. Somente para simulação. Não use em voo real.</p></div>
+<footer><div class="w"><button id="prev">Anterior</button><button id="go" class="main"></button><button id="next">Próxima</button></div></footer>
+
+<dialog id="data" aria-labelledby="dTitle">
+  <h2 id="dTitle">Dados do voo</h2><p>O que você preencher aparece no item certo do checklist.</p>
+  <h3>SimBrief</h3>
+  <div class="find2"><input id="alias" aria-label="Alias do SimBrief" placeholder="Alias da conta do SimBrief" autocomplete="off" spellcheck="false"><button id="sbGo">Importar do SimBrief</button></div>
+  <div id="sbCard" role="status"></div>
+  <div id="dMsg" class="msgs" role="status"></div>
+  <div id="dForm"></div>
+  <div class="acts"><button class="main" data-close>Pronto</button></div>
+</dialog>
+
+<dialog id="wx" aria-labelledby="wTitle">
+  <h2 id="wTitle">METAR e TAF</h2>
+  <form id="wxForm" class="find2"><input id="icao" aria-label="Código ICAO do aeroporto" placeholder="Outro aeroporto, ex.: SBGR" maxlength="4" autocomplete="off" spellcheck="false"><button>Buscar</button></form>
+  <div id="wxTabs" class="tabs"></div>
+  <p id="wxHint">Os aeroportos do voo aparecem aqui depois que você importar o SimBrief ou preencher Dados do voo.</p>
+  <div id="wxBody"></div>
+  <p class="src">Dados: VATSIM e MET Norway. Somente para simulação.</p>
+  <div class="acts"><button id="wxAgain">Atualizar</button><button data-close>Fechar</button></div>
+</dialog>
+
+<dialog id="lim" aria-labelledby="lTitle">
+  <h2 id="lTitle">Limites</h2>
+  <div id="lBody"></div>
+  <div class="acts"><button data-close>Fechar</button></div>
+</dialog>
+
+<dialog id="help" aria-labelledby="hTitle">
+  <h2 id="hTitle"></h2><p id="hSub"></p>
+  <label for="doubt">Sua dúvida (opcional)</label>
+  <input id="doubt" autocomplete="off" placeholder="Ex.: de onde tiro V1, VR e V2?">
+  <label for="prompt">Prompt, já com os dados do seu voo</label>
+  <textarea id="prompt" readonly></textarea>
+  <div class="acts"><button id="copy" class="main">Copiar prompt</button><a id="gpt" target="_blank" rel="noopener">Copiar e abrir ChatGPT</a><button data-close>Fechar</button></div>
+  <p id="hMsg" role="status"></p>
+</dialog>
+
+<script>
+{
+/* DADOS-INICIO
+Checklist do 737-800 (PMDG). Versão 1.0.
+Nome do item e ação em inglês, como no painel. Dicas em português.
+'#...' = gatilho (quando fazer). '~...' = grupo de itens.
+Páginas e campos da FMC: nomes idênticos aos da tela.
+Item: [nome, ação, dica, {n: observação importante, f: dados do voo exibidos ('campo=RÓTULO' troca o rótulo), t: evento registrado no tempo de voo}] */
+const DATA=[
+{id:'secure',title:'Preparação da cabine',en:'COCKPIT PREPARATION',items:[
+'~Segurança e energia',
+['PARKING BRAKE','SET','Pedestal. O avião não pode se mover durante a preparação.'],
+['LANDING GEAR LEVER','DOWN','Painel principal. Confira antes de ligar qualquer bomba hidráulica.'],
+['SPEED BRAKE LEVER','DOWN','À esquerda das manetes, encaixada na posição mais à frente.'],
+['FLAP LEVER','UP','À direita das manetes. Alavanca e indicador devem mostrar a mesma posição.'],
+['ELECTRIC HYDRAULIC PUMPS','OFF','Overhead (painel superior): ELEC 1 e ELEC 2.'],
+['FUEL PUMPS','OFF','Overhead: as seis bombas.'],
+['BATTERY SWITCH','ON, GUARD CLOSED','Overhead, parte elétrica.'],
+['STANDBY POWER SWITCH','AUTO, GUARD CLOSED','Overhead, parte elétrica.'],
+['DC METER','BAT','Seletor da esquerda no painel elétrico. Confira a tensão da bateria.'],
+['AC METER','STBY PWR','Seletor da direita. Mostra se a barra reserva tem energia.'],
+['EXTERNAL POWER','CONNECT','Espere acender a luz azul GRD POWER AVAILABLE.',{n:'Tecla MENU, FS ACTIONS>, GROUND SERVICES>. Coloque os calços (CHOCKS) primeiro: sem eles, a PMDG não libera nenhum serviço de solo.'}],
+['AC METER','GRD PWR','Antes de usar a fonte, confira cerca de 115 V e 400 Hz.'],
+['GROUND POWER SWITCH','ON','Overhead: baixe a chave GRD PWR por um instante.'],
+['CAB/UTIL AND IFE/PASS SEAT','ON','Overhead: energia da cabine e dos assentos.'],
+['PANEL AND FLOOD LIGHTS','AS REQUIRED','Pedestal, painel principal e overhead, conforme a luz do dia.'],
+['MASTER CAUTION','RESET','Leia o que está aceso e então pressione para cancelar.'],
+'~Testes',
+['FIRE WARNING SYSTEM','TEST','Pedestal: teste FAULT/INOP, OVHT/FIRE e os extintores.'],
+['STALL AND OVERSPEED WARNINGS','TEST','Overhead traseiro. Com energia recente, o teste de stall pode demorar a funcionar.'],
+['ANNUNCIATOR LIGHTS','TEST','Chave LIGHTS no painel principal: todas acendem. Depois volte para BRT ou DIM.'],
+['OXYGEN MASKS','TEST','Caixa da máscara, no painel lateral.'],
+'~Painel superior',
+['IRS MODE SELECTORS','NAV','Overhead traseiro. O alinhamento leva alguns minutos: não mova o avião.'],
+['YAW DAMPER','ON','Confirme a luz âmbar apagada quando os IRS terminarem de alinhar.'],
+['EMERGENCY EXIT LIGHTS','ARMED, GUARD CLOSED','A guarda fechada mantém o sistema armado.'],
+['SEAT BELT SIGN','AUTO OR ON','Durante o abastecimento, siga a regra que você costuma usar.'],
+['WINDOW HEAT','ON','As quatro chaves.'],
+['WING AND ENGINE ANTI-ICE','OFF','Só entra em uso com os motores ligados.'],
+['TRIM AIR','ON','Controle de temperatura da cabine.'],
+['RECIRCULATION FANS','AUTO','As duas chaves.'],
+['PACKS','AUTO','As duas chaves.'],
+['ISOLATION VALVE','OPEN','Permite à APU alimentar os dois lados do sistema de ar.'],
+['ENGINE BLEEDS','ON','BLEED 1 e BLEED 2.'],
+['FLIGHT ALTITUDE','SET','Pressurização: janela FLT ALT com a altitude de cruzeiro.',{f:['crz']}],
+['LANDING ALTITUDE','SET','Pressurização: janela LAND ALT com a elevação do destino.',{f:['elev']}],
+['POSITION LIGHTS','STEADY','Luzes de navegação acesas, strobe apagado.'],
+['LOGO, WING AND WHEEL WELL LIGHTS','AS REQUIRED','Úteis à noite e na inspeção externa.'],
+'~FMC',
+['FUEL / PAYLOAD','LOAD','Duas páginas da PMDG. Carregue antes do PERF INIT, para os pesos baterem.',{n:'Tecla MENU, FS ACTIONS>, páginas FUEL e PAYLOAD.',f:['fuel','zfw']}],
+['IDENT / POS INIT','CHECK, SET IRS POS','IDENT: modelo e validade da base de dados. POS INIT: informe a posição em SET IRS POS, se os IRS ainda estiverem alinhando.'],
+['RTE','ENTER, ACTIVATE, EXEC','Rota: preencha ORIGIN, DEST, FLT NO e as aerovias.',{f:['rota','dep=ORIGIN','arr=DEST','cs=FLT NO']}],
+['PERF INIT','COMPLETE, EXEC','Tecla INIT REF. Desempenho do voo. ZFW e RESERVES entram em milhares.',{f:['zfwk','resvk','ci=COST INDEX','crz=TRIP/CRZ ALT','crzw','oat','ta=TRANS ALT']}],
+['ATC CLEARANCE','OBTAIN','Anote pista, saída, altitude inicial e squawk em Dados do voo.'],
+['DEPARTURES','SELECT RUNWAY AND SID, EXEC','Tecla DEP ARR, depois <DEP na linha da origem.',{f:['rwy=RUNWAY','sid=SID']}],
+['RTE LEGS','VERIFY','Tecla LEGS. Compare com a rota do plano e resolva ROUTE DISCONTINUITY. Confira o desenho no ND.',{f:['rota']}],
+['N1 LIMIT / TAKEOFF REF','COMPLETE','N1 LIMIT: potência de decolagem. TAKEOFF REF: FLAPS, CG, TRIM e velocidades V.',{f:['tofl=FLAPS','trim=TRIM','v1','vr','v2']}],
+'~Painel principal e pedestal',
+['ALTIMETERS','SET QNH','Nos dois lados e no instrumento reserva.',{f:['qnh']}],
+['FLIGHT DIRECTORS','ON','Painel MCP: ligue primeiro o lado de quem vai voar.'],
+['MCP SPEED','SET V2','Janela IAS/MACH.',{f:['v2']}],
+['MCP HEADING AND COURSE','SET','Rumo da pista e curso da saída.',{f:['rwy']}],
+['MCP ALTITUDE','SET INITIAL ALTITUDE','Altitude autorizada pelo controle.',{f:['ialt']}],
+['LNAV AND VNAV','AS REQUIRED','Arme se a rota e a saída permitirem.'],
+['AUTOPILOTS','DISENGAGED','CMD A e CMD B apagados.'],
+['AUTOBRAKE','RTO','Freia com força total se você rejeitar a decolagem.'],
+['RADIOS','SET','Frequências de comunicação e navegação.',{f:['com']}],
+['TRANSPONDER CODE','SET','Pedestal.',{f:['sqk']}],
+'~APU',
+['FUEL PUMP 1 FWD','ON','Bomba dianteira do tanque 1. Alimenta a APU e poupa a bomba da própria APU.'],
+['APU','START','Segure em START por um instante e solte. Espere a luz azul APU GEN OFF BUS.'],
+['APU GENERATORS','ON','As duas chaves, uma para cada lado.'],
+['AC METER','APU GEN','Confira tensão e frequência.'],
+['APU BLEED','ON','Deixe a APU girar cerca de um minuto antes de tirar ar dela.'],
+['GROUND POWER','DISCONNECT','Só com a APU já alimentando o avião.']]},
+{id:'before_start',title:'Antes da partida',en:'BEFORE START',items:[
+['DOORS','CLOSED','Overhead: todas as luzes de porta apagadas.'],
+['GROUND EQUIPMENT','REMOVE','Ponte ou escada, esteiras e caminhões.',{n:'Tecla MENU, FS ACTIONS>, GROUND SERVICES>.'}],
+['TAKEOFF BRIEFING','COMPLETE','Pista, saída, velocidades, altitude inicial e o que fazer em uma falha.',{f:['rwy','sid','v1','vr','v2','ialt']}],
+['FUEL PUMPS','ON FOR TANKS IN USE','Tanques 1 e 2 sempre. Centrais só com combustível no tanque central.'],
+['CROSSFEED VALVE','TEST, THEN CLOSE','A luz azul brilha enquanto a válvula se move e fica fraca quando ela abre.'],
+['HYDRAULIC PUMPS','ON','As quatro chaves: duas elétricas e duas dos motores.'],
+['STABILIZER TRIM','SET','Use o valor TRIM da página TAKEOFF REF, dentro da faixa verde.',{f:['trim']}],
+['PARKING BRAKE','SET','Luz vermelha acesa.'],
+['WHEEL CHOCKS','REMOVE','Só com o freio aplicado.',{n:'Tecla MENU, FS ACTIONS>, GROUND SERVICES>.'}],
+['PUSHBACK AND START CLEARANCE','OBTAIN','Fale com o controle antes de acender a luz anticolisão.'],
+['ANTI-COLLISION LIGHT','ON','Avisa a equipe de solo que os motores vão girar.'],
+['TRANSPONDER','ALT OFF','Alguns aeroportos pedem outro modo no solo: siga a carta.',{f:['sqk']}],
+['PACKS','OFF','Todo o ar da APU vai para a partida.'],
+['LOWER DISPLAY','ENG','Botão ENG: mostra N2, óleo e fluxo de combustível.'],
+['ENGINE AREA','CLEAR','Ninguém e nada perto dos motores.']]},
+{id:'engine_start',title:'Partida dos motores',en:'ENGINE START',items:[
+['PUSHBACK','START','Solte o freio quando a equipe de solo pedir.',{t:'Calços fora'}],
+['DUCT PRESSURE','CHECK, ABOUT 30 PSI','Overhead, parte pneumática: os dois ponteiros.'],
+['IGNITION SELECTOR','ALTERNATE','IGN L em um voo, IGN R no outro.'],
+'~Motor 1 (esquerdo)',
+['ENGINE 1 START SWITCH','GRD','O N2 começa a subir na tela inferior.'],
+['ENGINE 1 START LEVER','IDLE AT 25% N2','Alavanca de corte, abaixo das manetes.',{n:'Se o N2 parar antes de 25%, só avance acima do mínimo marcado no indicador.'}],
+['ENGINE 1 EGT AND OIL PRESSURE','MONITOR','EGT sobe e volta a cair; o óleo precisa ganhar pressão. Se a EGT disparar, corte.'],
+['ENGINE 1 STARTER CUTOUT','CHECK, ABOUT 56% N2','A chave volta sozinha. Se não voltar, desligue-a.'],
+'~Motor 2 (direito)',
+['ENGINE 2 START SWITCH','GRD','Só com o motor 1 estável em marcha lenta.'],
+['ENGINE 2 START LEVER','IDLE AT 25% N2','Mesma regra do motor 1.'],
+['ENGINE 2 EGT AND OIL PRESSURE','MONITOR','Mesma atenção do motor 1.'],
+['ENGINE 2 STARTER CUTOUT','CHECK, ABOUT 56% N2','Espere os dois motores estáveis antes de seguir.']]},
+{id:'before_taxi',title:'Antes do táxi',en:'BEFORE TAXI',items:[
+'~Sistemas',
+['ENGINE GENERATORS','ON','As duas chaves. As luzes GEN OFF BUS apagam.'],
+['AC METER','GEN 1, THEN GEN 2','Confira tensão e frequência dos dois geradores.'],
+['PROBE HEAT','ON','As duas chaves. As luzes âmbar apagam.'],
+['ENGINE ANTI-ICE','AS REQUIRED','Use com 10 °C ou menos e umidade visível, inclusive no solo.'],
+['PACKS','AUTO','As duas chaves, agora com ar dos motores.'],
+['ISOLATION VALVE','AUTO','Separa os dois lados sozinha quando for preciso.'],
+['APU BLEED','OFF','Antes de desligar a APU.'],
+['APU','OFF','Só com os geradores dos motores alimentando o avião.'],
+['ENGINE START SWITCHES','CONT','As duas chaves: mantém a ignição ligada na decolagem.'],
+'~Comandos de voo',
+['FLAPS','SET FOR TAKEOFF','Mesma posição da página TAKEOFF REF. Luz verde acesa.',{f:['tofl']}],
+['FLIGHT CONTROLS','CHECK','Curso total e livre de volante, coluna e pedais.'],
+['STABILIZER TRIM','VERIFY','Compare outra vez com TRIM na página TAKEOFF REF.',{f:['trim']}],
+['RECALL','CHECK','Pressione o painel de avisos: nada deve continuar aceso.'],
+['LOWER DISPLAY','BLANK','Pressione ENG de novo até apagar.'],
+'~Para sair',
+['TCAS','TEST','Painel do transponder, no pedestal.'],
+['TAXI CLEARANCE','OBTAIN','Anote o caminho e os pontos de espera.'],
+['TAXI LIGHT','ON','Acesa enquanto o avião se move.'],
+['RUNWAY TURNOFF LIGHTS','AS REQUIRED','Iluminam as laterais nas curvas.']]},
+{id:'taxi',title:'Táxi',en:'TAXI',items:[
+['BRAKES','CHECK','Teste logo no início do movimento, com um toque suave.'],
+['FLIGHT INSTRUMENTS','CHECK IN TURNS','Proa e mapa acompanham as curvas; o horizonte fica nivelado.'],
+'~Velocidade no solo (GS, no ND)',
+['APRON','15 KT OR LESS','Entre aviões e equipamentos, vá mais devagar ainda.'],
+['TURNS','ABOUT 10 KT','Reduza antes de entrar na curva, não durante.'],
+['STRAIGHT TAXIWAY','30 KT MAX','Use o freio em aplicações curtas, sem arrastar.'],
+['RUNWAY BACKTRACK','50 KT MAX','Só ao percorrer a própria pista até a cabeceira.']]},
+{id:'before_takeoff',title:'Antes da decolagem',en:'BEFORE TAKEOFF',items:[
+'~No ponto de espera',
+['PARKING BRAKE','SET WHILE HOLDING','Se estiver em fila, use os freios dos pedais.'],
+['TAKEOFF DATA','REVIEW','Pista, flaps e velocidades iguais em TAKEOFF REF e na fita do PFD.',{f:['rwy','tofl','v1','vr','v2']}],
+['FLAPS AND TRIM','CONFIRM','Luz verde dos flaps e trim na faixa verde.',{f:['tofl','trim']}],
+['FLIGHT INSTRUMENTS','CROSSCHECK','Altitude, proa e atitude iguais nos dois lados.',{f:['qnh']}],
+['NAVIGATION DISPLAY','CHECK','Rota, primeira curva e altitude inicial corretas.',{f:['sid','ialt']}],
+['ENGINE INSTRUMENTS','CHECK','N1, EGT, N2 e óleo na faixa normal.'],
+['BRAKE TEMPERATURE','CHECK','Freio quente rende menos se você precisar abortar.'],
+['CENTER FUEL PUMPS','AS REQUIRED','Ligadas se houver combustível no tanque central.'],
+['ENGINE AND WING ANTI-ICE','AS REQUIRED','Reavalie temperatura e umidade agora.'],
+['CABIN LIGHTS','AS REQUIRED','À noite, reduza.'],
+'#Autorizado a entrar na pista',
+['RUNWAY','VERIFY','Número pintado, proa e ND mostram a mesma pista.',{f:['rwy']}],
+['PARKING BRAKE','RELEASE','Luz vermelha apagada.'],
+['LANDING LIGHTS','ON','Overhead.'],
+['RUNWAY TURNOFF LIGHTS','ON','Overhead.'],
+['POSITION LIGHTS','STROBE & STEADY','Liga também o strobe.'],
+['TAXI LIGHT','OFF','Overhead.'],
+['TRANSPONDER','TA/RA','Ativa alertas e instruções de desvio do TCAS.',{f:['sqk']}],
+['TRAFFIC DISPLAY','ON','Botão TFC do painel EFIS.'],
+['AUTOTHROTTLE','ARM','Painel MCP: chave A/T.'],
+'#Autorizado a decolar',
+['CLOCK','START','Marca o início do voo no registro de tempos.',{t:'Decolagem'}],
+['THRUST LEVERS','ABOUT 40% N1','Espere os dois motores estabilizarem juntos.'],
+['TO/GA','PRESS','A potência sobe até o N1 calculado. Confira antes de 60 nós.']]},
+{id:'after_takeoff',title:'Após a decolagem',en:'AFTER TAKEOFF',items:[
+['POSITIVE RATE','GEAR UP','Altímetro e razão de subida confirmam que o avião está subindo.'],
+['LATERAL AND VERTICAL MODES','VERIFY','Leia no topo do PFD o modo que realmente está ativo.'],
+['AUTOPILOT','CMD AS REQUIRED','Ligue com o avião compensado e seguindo o diretor de voo.'],
+['FLAPS','RETRACT ON SCHEDULE','Um estágio por vez, ao passar cada marca da fita de velocidade.'],
+'~Com flaps recolhidos',
+['LANDING GEAR LEVER','OFF','Depois que todas as luzes do trem apagarem.'],
+['ENGINE START SWITCHES','OFF','Mantenha CONT com chuva forte, gelo ou turbulência severa.'],
+['AUTOBRAKE','OFF','Painel principal.'],
+['BLEEDS AND PACKS','CHECK ON AND AUTO','Sem isso, a cabine não pressuriza.'],
+['RUNWAY TURNOFF LIGHTS','OFF','Overhead.'],
+['CABIN LIGHTS','AS REQUIRED','']]},
+{id:'climb',title:'Subida',en:'CLIMB',items:[
+['SPEED BELOW 10,000 FT','250 KT MAX','Regra geral. O controle pode liberar ou restringir.'],
+'#Na altitude de transição',
+['ALTIMETERS','STD','Pressione o centro do botão BARO, nos dois lados.',{f:['ta']}],
+'#Ao passar 10.000 pés',
+['LANDING LIGHTS','OFF','Overhead.'],
+['CABIN PRESSURIZATION','CHECK','A altitude da cabine sobe devagar e o diferencial aumenta.'],
+['SEAT BELT SIGN','AUTO OR OFF','Mantenha ligado com turbulência.'],
+['CENTER FUEL PUMPS','AS REQUIRED','Desligue quando o tanque central esvaziar.'],
+['ENGINE AND WING ANTI-ICE','AS REQUIRED','Reavalie antes de entrar em nuvens.']]},
+{id:'cruise',title:'Cruzeiro e preparação da descida',en:'CRUISE AND DESCENT PREPARATION',items:[
+['ENGINES AND SYSTEMS','MONITOR','Dê uma olhada geral no overhead a cada meia hora.',{f:['crz']}],
+['FUEL','COMPARE WITH PLAN','Tecla PROG: página PROGRESS. Compare com o plano de voo.',{f:['fuel']}],
+['CENTER FUEL PUMPS','OFF WHEN EMPTY','As luzes LOW PRESSURE do tanque central avisam a hora.'],
+['EXTERIOR LIGHTS','AS REQUIRED',''],
+'#Cerca de 40 milhas antes da descida',
+['DESTINATION WEATHER','CHECK','Abra METAR (tecla M) e leve QNH e vento para o checklist.',{f:['arw','wind','aqnh']}],
+['ARRIVALS','SELECT STAR AND APPROACH, EXEC','Tecla DEP ARR, depois ARR> na linha do destino. Em seguida confira RTE LEGS.',{f:['arw=RUNWAY']}],
+['DES FORECASTS','ENTER, EXEC','Tecla DES, depois FORECAST. Preencha TRANS LVL, TAI ON/OFF (antigelo), ISA DEV/QNH e ventos.',{f:['tl=TRANS LVL','aqnh']}],
+['APPROACH REF','SELECT FLAPS AND VREF','Tecla INIT REF, durante o voo.',{f:['lfl=FLAPS','vref']}],
+['ILS FREQUENCY','SET','NAV 1 e NAV 2, no pedestal.',{f:['ils']}],
+['FINAL COURSE','SET','Janelas COURSE dos dois lados do MCP.',{f:['crs']}],
+['MINIMUMS','SET','Botão MINS: BARO para DA ou MDA, RADIO para DH.',{f:['min']}],
+['AUTOBRAKE','SELECT','Pista curta ou molhada pede ajuste mais forte.',{f:['ab']}],
+['RADIOS','SET','Deixe prontas as frequências da chegada.',{f:['com']}],
+['APPROACH BRIEFING','COMPLETE','Chegada, mínimos, pista, saída da pista e arremetida.',{f:['gaalt']}],
+['MCP ALTITUDE','SET CLEARED ALTITUDE','Sem uma altitude mais baixa aqui, o VNAV não inicia a descida.',{f:['dalt']}]]},
+{id:'descent',title:'Descida',en:'DESCENT',items:[
+['ENGINE AND WING ANTI-ICE','AS REQUIRED','Ligue antes de entrar na condição de gelo.'],
+['LANDING ALTITUDE','VERIFY','Pressurização: elevação do destino.',{f:['elev']}],
+['RECALL','CHECK','Nada deve continuar aceso no painel de avisos.'],
+'#No nível de transição',
+['ALTIMETERS','SET QNH','Nos dois lados e no instrumento reserva.',{f:['tl','aqnh']}],
+'#Antes de cruzar 10.000 pés',
+['SPEED','250 KT MAX','Comece a reduzir antes: o 737 demora a perder velocidade descendo.'],
+['LANDING LIGHTS','ON','Overhead.'],
+['SEAT BELT SIGN','ON','Overhead.']]},
+{id:'approach',title:'Aproximação',en:'APPROACH',items:[
+['ALTIMETERS','CROSSCHECK','Mesmo QNH e mesma altitude nos dois lados.',{f:['aqnh']}],
+['ILS IDENT AND COURSE','VERIFY','O identificador do ILS aparece no PFD.',{f:['ils','crs']}],
+['FLAPS 1 TO 5','EXTEND ON SCHEDULE','Reduza até a marca de cada posição antes de baixar a próxima.'],
+['APP MODE','ARM','Só depois de autorizado e em rota de interceptação do localizador.'],
+['SECOND AUTOPILOT','CMD FOR AUTOLAND ONLY','Com NAV 1 e NAV 2 no mesmo ILS.'],
+'~Configuração de pouso',
+['LANDING GEAR','DOWN, THREE GREEN','Perto da captura do glideslope.'],
+['FLAPS','15','Junto com o trem.'],
+['SPEED BRAKE','ARM','Luz verde SPEED BRAKE ARMED.'],
+['ENGINE START SWITCHES','CONT','As duas chaves.'],
+['LANDING FLAPS','SET','Flaps 30 ou 40, conforme o planejado.',{f:['lfl']}],
+['FINAL APPROACH SPEED','SET','VREF mais correção de vento. Com vento fraco, VREF + 5.',{f:['vref','wind']}],
+['MISSED APPROACH ALTITUDE','SET','Ajuste no MCP depois de capturar o glideslope.',{f:['gaalt']}],
+['STABILIZED APPROACH','CONFIRM BY 1,000 FT','Trem, flaps, velocidade, razão e potência no lugar. Se não estiver, arremeta (tecla G).']]},
+{id:'landing',title:'Pouso',en:'LANDING',items:[
+['LANDING CLEARANCE','CONFIRM','Pista certa e livre.',{f:['arw']}],
+['GEAR, FLAPS AND SPEED BRAKE','FINAL CHECK','Três verdes, flaps de pouso e speed brake armado.'],
+['RUNWAY TURNOFF LIGHTS','ON','Overhead.'],
+['AUTOPILOT AND AUTOTHROTTLE','AS REQUIRED','Pouso manual: desligue os dois. Autoland: mantenha.',{f:['min','wind']}],
+'#Após o toque',
+['SPEED BRAKES','VERIFY UP','Se a alavanca não subir sozinha, puxe-a.',{t:'Pouso'}],
+['THRUST REVERSERS','DEPLOY','Com as rodas principais no chão.'],
+['REVERSE THRUST','REDUCE FROM 60 KT','Chegue à marcha lenta reversa na velocidade de táxi.'],
+['AUTOBRAKE','DISARM BY 30 KT','Assuma a frenagem nos pedais.'],
+['AUTOPILOT','DISENGAGED','Depois de um autoland, desligue antes de sair do eixo da pista.']]},
+{id:'after_landing',title:'Após o pouso',en:'AFTER LANDING',items:[
+'~Fora da pista',
+['SPEED BRAKE LEVER','DOWN','Totalmente à frente.'],
+['FLAPS','UP','Acompanhe o indicador até o fim.'],
+['LANDING LIGHTS','OFF','Overhead.'],
+['TAXI LIGHT','ON','Overhead.'],
+['POSITION LIGHTS','STEADY','Desliga o strobe.'],
+['TRANSPONDER','ALT OFF','Alguns aeroportos pedem outro modo no solo: siga a carta.'],
+['TRAFFIC DISPLAY','OFF','Botão TFC do painel EFIS.'],
+['APU','START','Ligue alguns minutos antes de chegar à posição.'],
+['PROBE HEAT','OFF','As duas chaves.'],
+['ENGINE START SWITCHES','OFF','As duas chaves.'],
+['ENGINE ANTI-ICE','AS REQUIRED','No solo vale a mesma regra: 10 °C ou menos e umidade.'],
+['AUTOBRAKE','OFF','Painel principal.'],
+['FLIGHT DIRECTORS','OFF','As duas chaves.'],
+['CABIN LIGHTS','AS REQUIRED',''],
+['BRAKE TEMPERATURE','CHECK','Freios quentes pedem mais tempo de solo.'],
+'#Chegando à posição',
+['APU GENERATORS','ON','A APU assume a energia antes do corte dos motores.'],
+['AC METER','APU GEN','Confira tensão e frequência.'],
+['APU BLEED','ON','Mantém o ar-condicionado após o corte.'],
+['LOWER DISPLAY','ENG','Para acompanhar o corte dos motores.'],
+['RUNWAY TURNOFF LIGHTS','OFF','Overhead.'],
+['TAXI LIGHT','OFF','Ao virar para a posição, para não ofuscar a equipe de solo.']]},
+{id:'parking',title:'Estacionamento',en:'PARKING',restart:1,items:[
+['PARKING BRAKE','SET','Luz vermelha acesa.',{t:'Calços'}],
+['ELECTRICAL POWER','CONFIRM ON APU','Se cortar os motores sem isso, o avião perde energia.'],
+['ENGINE START LEVERS','CUTOFF','Dê cerca de 3 minutos em marcha lenta para esfriar, contando o táxi.'],
+['ANTI-COLLISION LIGHT','OFF','Quando os dois motores pararem de girar.'],
+['SEAT BELT SIGN','OFF','Libera os passageiros.'],
+['WHEEL CHOCKS','SET','Obrigatório antes de pedir qualquer serviço de solo.',{n:'Tecla MENU, FS ACTIONS>, GROUND SERVICES>.'}],
+['GROUND EQUIPMENT','CONNECT','Ponte ou escada, bagagem e combustível.',{n:'Tecla MENU, FS ACTIONS>, GROUND SERVICES>.'}],
+['HYDRAULIC PUMPS','ELECTRIC OFF','ELEC 1 e ELEC 2.'],
+['YAW DAMPER','OFF','Overhead.'],
+['FUEL PUMPS','OFF, EXCEPT 1 FWD','A bomba dianteira do tanque 1 continua alimentando a APU.'],
+['ISOLATION VALVE','OPEN','A APU volta a atender os dois lados.'],
+'~Trocar a APU pela fonte externa',
+['GROUND POWER SWITCH','ON','Primeiro confira a luz azul GRD POWER AVAILABLE.'],
+['AC METER','GRD PWR','Cerca de 115 V e 400 Hz.'],
+['APU BLEED','OFF','Antes de desligar a APU.'],
+['APU','OFF','Só com a fonte externa alimentando o avião.'],
+['FUEL PUMP 1 FWD','OFF','Depois que a APU parar.'],
+'~Conferência final',
+['ENGINE START SWITCHES','CHECK OFF','As duas chaves.'],
+['TRANSPONDER','STBY, CODE 2000','Pronto para o próximo voo.'],
+['MASTER CAUTION','CHECK AND RESET','Entenda cada aviso antes de cancelar.']]},
+{id:'shutdown',title:'Desligamento',en:'SECURE',items:[
+['IRS MODE SELECTORS','OFF','Overhead traseiro. Espere alguns segundos antes de cortar a energia.'],
+['EMERGENCY EXIT LIGHTS','OFF','Abra a guarda. Se ficar armado, o sistema acende ao perder energia.'],
+['WINDOW HEAT','OFF','As quatro chaves.'],
+['PACKS','OFF','As duas chaves.'],
+['RECIRCULATION FANS','OFF','As duas chaves.'],
+['TRIM AIR','OFF','Overhead.'],
+['ENGINE BLEEDS','OFF','BLEED 1 e BLEED 2.'],
+['EXTERIOR LIGHTS','OFF','Overhead, fileira inferior.'],
+['CAB/UTIL AND IFE/PASS SEAT','OFF','Overhead.'],
+['PANEL AND FLOOD LIGHTS','OFF','Deixe só o que precisar para sair.'],
+['GROUND POWER SWITCH','OFF','A partir daqui, só a bateria: siga sem demora.'],
+['STANDBY POWER SWITCH','OFF','Abra a guarda.'],
+['BATTERY SWITCH','OFF','Último item: o avião fica sem energia.']]},
+{id:'goaround',title:'Arremetida',en:'GO-AROUND',items:[
+['TO/GA','PRESS','Decida, anuncie e pressione. Não volte atrás.'],
+['GO-AROUND ATTITUDE','ABOUT 15° NOSE UP','Depois siga o diretor de voo.'],
+['FLAPS','15','Peça assim que iniciar a arremetida.'],
+['GO-AROUND THRUST','VERIFY','Se a potência não subir, leve as manetes à frente.'],
+['POSITIVE RATE','GEAR UP','Só com subida confirmada no altímetro.'],
+['ABOVE 400 FT','LNAV OR HDG SEL','Siga a carta ou a instrução do controle.'],
+['FLAPS','RETRACT ON SCHEDULE','Um estágio por vez, acelerando pelas marcas da fita.'],
+['CLIMB MODE','VNAV OR LVL CHG','Depois de recolher os flaps. Confira a altitude no MCP.',{f:['gaalt']}],
+['LANDING GEAR LEVER','OFF','Com todas as luzes do trem apagadas.'],
+['ENGINE START SWITCHES','AS REQUIRED','CONT com chuva forte, gelo ou turbulência severa.'],
+['MISSED APPROACH','FOLLOW CHART AND ATC','Avise o controle e combine a próxima tentativa.']]}
+];
+// Limites do 737-800. Pesos máximos de projeto da versão mais pesada, pela tabela da Boeing (D6-58325-7): [kg, milhares de lb]
+const AUTOLAND=[['Rampa máxima (glideslope)','3,25°'],['Rampa mínima (glideslope)','2,5°'],['Vento de proa','25 kt'],['Vento de cauda (até 15 kt em algumas versões)','10 kt'],['Vento cruzado','25 kt']];
+const WEIGHTS=[
+['Táxi','Maximum taxi weight','tw',[79242,174.7]],
+['Decolagem','Maximum takeoff weight','tow',[79015,174.2]],
+['Pouso','Maximum landing weight','lw',[66360,146.3]],
+['Sem combustível','Maximum zero fuel weight','zfw',[62731,138.3]]];
+// DADOS-FIM
+// Flaps do 737-800: [posição, uso, velocidade máxima em KIAS, autoland]
+const FLAPS=[[1,'Decolagem',250],[2,'Transição',250],[5,'Decolagem',250],[10,'Decolagem',210],[15,'Decolagem, aproximação e arremetida',200],[25,'Decolagem e transição',190],[30,'Pouso',175,1],[40,'Pouso em pista curta',162,1]];
+
+// Dados do voo: chave: [nome no formulário, rótulo no item, exemplo ou lista de opções]
+const F={
+rota:['Rota','Rota','SBSP/17R NIBRU UZ171 KEVUN SBRJ/20L'],crzw:['Vento de cruzeiro (CRZ WIND)','CRZ WIND','260°/054'],oat:['Temperatura no topo da subida (T/C OAT), °C','T/C OAT','-48'],
+dep:['Origem','De','SBGR'],arr:['Destino','Para','SBRJ'],rwy:['Pista de decolagem','Pista','27R'],sid:['Saída (SID)','SID','UKBEV1A'],
+sqk:['Squawk','Squawk','4521'],qnh:['QNH origem','QNH','1018'],ialt:['Altitude inicial','Alt','6000'],crz:['Altitude de cruzeiro (TRIP/CRZ ALT)','Cruzeiro','FL360'],altn:['Aeroporto de alternativa','Altn','SBGL'],cs:['Número do voo (FLT NO)','Voo','GLO1234'],ci:['COST INDEX','CI','30'],ta:['Altitude de transição (TRANS ALT)','TRANS ALT','7000'],tl:['Nível de transição (TRANS LVL)','TRANS LVL','FL080'],com:['Frequências COM','COM','118.10'],
+tofl:['Flaps de decolagem','Flaps',['1','5','10','15','25']],trim:['Trim','Trim','5.2'],v1:['V1','V1','138'],vr:['VR','VR','141'],v2:['V2','V2','147'],
+elev:['Elevação do destino (ft)','Elev','11'],dalt:['Altitude de descida','Alt','9000'],arw:['Pista de pouso','Pista','20L'],aqnh:['QNH destino','QNH','1015'],
+wdir:['Direção do vento (°)','','230'],wspd:['Velocidade do vento (kt)','','12'],ils:['Frequência do ILS','ILS','109.30'],crs:['Curso do ILS (°)','Curso','196'],
+min:['Mínimos','Mín','DA 300'],vref:['VREF','VREF','138'],lfl:['Flaps de pouso','Flaps',['15','30','40']],ab:['Autobrake','Autobrake',['OFF','1','2','3','MAX']],gaalt:['Altitude de arremetida','Alt','5000'],
+fuel:['Combustível','Comb','9500'],resv:['Reservas, final e alternativa (RESERVES)','RESERVES','2300'],zfw:['Sem combustível (ZFW)','ZFW','58000'],tw:['Táxi','Táxi','67700'],tow:['Decolagem','TOW','67500'],lw:['Pouso','LW','62000']};
+const GROUPS=[['Rota',['rota']],['Saída',['cs','dep','rwy','sid','sqk','qnh','ialt','ta','crz','crzw','oat','ci','com']],['Decolagem',['tofl','trim','v1','vr','v2']],['Pesos',['zfw','fuel','resv','tw','tow','lw']],['Chegada',['arr','altn','elev','dalt','tl','arw','aqnh','wdir','wspd','ils','crs','min','vref','lfl','ab','gaalt']]];
+const HEAVY=['fuel','resv','zfw','tw','tow','lw'];
+
+const ALT=[0,0,0,0,0,0,.24,.62,1,.62,.26,0,0,0,0]; // altura de cada fase no desenho
+const KEY='b738-checklist-v1', LAST=14, GA=15, APP=10;
+for(const d of DATA){let h=null;d.heads={};d.items=d.items.filter(x=>typeof x==='string'?(h=x,false):(x.h=h,h=null,true));d.items.forEach((x,i)=>{if(x.h)d.heads[i]=x.h})}
+const TOTAL=DATA.slice(0,GA).reduce((n,p)=>n+p.items.length,0);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const TICK='<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="3"/><path d="M7 13.5l4.5 4.5L20 8.5"/></svg>';
+const canSpeak='speechSynthesis' in window;
+// done: {fase: {índice do item: horário em que foi marcado}}
+let S={p:0,c:0,ret:APP,done:{},voice:false,tips:true,unit:'kg',alias:'',sb:null,fd:{},doubt:'',ask:null}, past=[];
+
+const has=(p,i)=>S.done[DATA[p].id]?.[i]!==undefined;
+const count=p=>DATA[p].items.filter((_,i)=>has(p,i)).length;
+const full=p=>count(p)===DATA[p].items.length;
+const pendingFrom=(p,i)=>{const n=DATA[p].items.length;for(let k=0;k<n;k++){const j=(i+k)%n;if(!has(p,j))return j}return n-1};
+const openPhase=()=>DATA.findIndex((_,p)=>p<GA&&!full(p));
+const time=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const name=it=>it[1]?`${it[0]}: ${it[1]}`:it[0];
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function remember(more){past.push(JSON.stringify({p:S.p,c:S.c,ret:S.ret,done:S.done,...more}));if(past.length>200)past.shift()}
+
+// Vento na pista de pouso: usa o curso do ILS ou, sem ele, o número da pista
+function wind(){
+  const f=S.fd, num=s=>String(s??'').trim()===''?NaN:+s, d=num(f.wdir), v=num(f.wspd);
+  let c=num(f.crs), from='curso do ILS';
+  if(isNaN(c)){c=parseInt(f.arw)*10;from='número da pista'}
+  if(isNaN(d)||isNaN(v)||isNaN(c))return null;
+  const a=(d-c)*Math.PI/180;
+  return {head:Math.round(v*Math.cos(a)),cross:Math.round(Math.abs(v*Math.sin(a))),from};
+}
+// ZFW e RESERVES vão para a FMC em milhares, com uma casa. Reservas arredondam para cima.
+const inK=(k,up)=>{const w=weight(k);return isNaN(w)?'':`${F[k][1]} ${((up?Math.ceil(w/100):Math.round(w/100))/10).toFixed(1)}`};
+const shown=x=>{const [k,lb]=x.split('=');return lb?(S.fd[k]?`${lb} ${S.fd[k]}`:''):k==='zfwk'?inK('zfw'):k==='resvk'?inK('resv',true):k==='wind'?(S.fd.wdir&&S.fd.wspd?`Vento ${S.fd.wdir}°/${S.fd.wspd} kt`:''):S.fd[k]?`${F[k][1]} ${S.fd[k]}${HEAVY.includes(k)?' '+S.unit:k==='oat'?' °C':''}`:''};
+// Peso digitado: só números; ponto e vírgula são separador de milhar
+const weight=k=>{const s=String(S.fd[k]??'').replace(/[.,\s]/g,'');return /^\d+$/.test(s)?+s:NaN};
+const limit=([kg,k])=>S.unit==='kg'?kg:k*1000;
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+function checks(){
+  const f=S.fd,out=[],n=k=>f[k]?+f[k]:NaN;
+  if(n('v1')>n('vr')||n('vr')>n('v2')||n('v1')>n('v2'))out.push(['r','Velocidades fora de ordem. O correto é V1 ≤ VR ≤ V2.']);
+  if(f.sqk&&!/^[0-7]{4}$/.test(f.sqk.trim()))out.push(['r','Squawk inválido. São 4 dígitos, de 0 a 7.']);
+  if(f.crzw&&!/^(0\d\d|[12]\d\d|3[0-5]\d|360)[°º]?\/\d{1,3}$/.test(f.crzw))out.push(['a','Vento de cruzeiro fora do formato. Use direção e velocidade, ex.: 260°/054.']);
+  if(f.oat&&!/^[+-]?\d{1,2}$/.test(f.oat))out.push(['a','T/C OAT fora do formato. Digite só os graus, ex.: -48.']);
+  if(f.ils&&!(n('ils')>=108.1&&n('ils')<=111.95))out.push(['a','Frequência de ILS fora da faixa de 108.10 a 111.95.']);
+  for(const [,pt,k,row] of WEIGHTS){
+    if(!f[k])continue;
+    const w=weight(k),l=limit(row);
+    if(isNaN(w))out.push(['r',`Peso não reconhecido em "${F[k][0]}". Digite só números.`]);
+    else if(w>l+3)out.push(['r',`${F[k][0]}: ${fmt(w)} ${S.unit} passa do limite do 737-800 (${fmt(l)} ${S.unit}) em ${fmt(w-l)} ${S.unit}.`]);
+  }
+  const chain=['zfw','lw','tow','tw'].filter(k=>!isNaN(weight(k)));
+  if(chain.some((k,i)=>i&&weight(chain[i-1])>weight(k)))out.push(['a','Pesos fora de ordem. O normal é ZFW < pouso < decolagem < táxi.']);
+  const w=wind();
+  if(w){
+    if(w.head>25)out.push(['r',`Vento de proa de ${w.head} kt: acima do limite de autoland (25 kt).`]);
+    if(w.head< -15)out.push(['r',`Vento de cauda de ${-w.head} kt: acima do limite de autoland (10 a 15 kt).`]);
+    else if(w.head< -10)out.push(['a',`Vento de cauda de ${-w.head} kt: dentro da faixa limite de 10 a 15 kt.`]);
+    if(w.cross>25)out.push(['r',`Vento cruzado de ${w.cross} kt: acima do limite de autoland (25 kt).`]);
+  }
+  return out;
+}
+
+const SAY=[[/\bRTE\b/g,'route'],[/\bREF\b/g,'reference'],[/\bPERF INIT\b/g,'perf init'],[/\bPOS\b/g,'position'],[/\bDES\b/g,'descent'],[/\bSID\b/g,'sid'],[/\bEXEC\b/g,'execute'],[/\b(\d+),000 FT/g,'$1 thousand feet'],[/\bKT\b/g,'knots'],[/\bFT\b/g,'feet'],[/%/g,' percent'],[/°/g,' degrees'],[/IFE\/PASS/g,'I F E and passenger'],[/CAB\/UTIL/g,'cabin utility'],[/ANTI-/g,'anti '],[/L & R/g,'left and right'],[/VERF INCR G\/A ROTA/g,'verify increase, go-around rotation'],[/LNAV\/HDG SEL/g,'L nav or heading select'],[/TO\/GA/g,'toga'],[/TA\/RA/g,'T A, R A'],[/T\.O\.D\./g,'top of descent'],[/^C FUEL/g,'center fuel'],[/^L (ENGINE|AFT)/g,'left $1'],[/^R (ENGINE|AFT)/g,'right $1'],[/\(L\)/g,'left'],[/\(R\)/g,'right'],[/\(0HP\)/g,''],[/LVL CHG/g,'level change'],[/INITIAL ALT\b/g,'initial altitude'],[/(LANDING|RADIO) ALT\b/g,'$1 altitude'],[/NO\.1/g,'number 1'],[/P\.1 & 2/g,'page 1 and 2'],[/10000 FT/g,'ten thousand feet'],[/400FT/g,'400 feet'],[/&/g,'and'],[/SLCTR/g,'selector'],[/ST(D)?BY/g,'standby'],[/\bSTD\b/g,'standard'],[/\bPWR\b/g,'power'],[/\bGR(N)?D\b/g,'ground'],[/\bCONT\b/g,'continuous'],[/\bRWY\b/g,'runway'],[/\bHYD\b/g,'hydraulic'],[/\bELEC\b/g,'electric'],[/\bENG\b/g,'engine'],[/\bCTRL\b/g,'control'],[/\bFREQ\b/g,'frequency'],[/\bBRKS\b/g,'brakes'],[/\bBAT\b/g,'battery'],[/\bGEN\b/g,'generator'],[/\bHDG\b/g,'heading'],[/\bTFC\b/g,'traffic'],[/\bAPPR?\b/g,'approach'],[/\bFWD\b/g,'forward'],[/\bRECIRC\./g,'recirculation'],[/\bREV\b/g,'reverse'],[/\bPROC\./g,'procedure'],[/\bPASS\b/g,'passenger'],[/\bTEMP\b/g,'temperature'],[/\bKIAS\b|\bKTS\b/g,'knots'],[/\bMIN\b/g,'minimums'],[/\bLNAV\b/g,'L nav'],[/\bVNAV\b/g,'V nav'],[/\bTCAS\b/g,'tee cass'],[/\b(APU|FMC|IRS|MCP|IFE|RTO|ILS|LOC|ATC|PSI|IAS|AC|DC|V1|VR|V2)\b/g,m=>m.split('').join(' ')],[/\s*\/\s*/g,', '],[/[-()]/g,' ']];
+function speak(){
+  if(!canSpeak)return;
+  speechSynthesis.cancel();
+  if(!S.voice)return;
+  const it=DATA[S.p].items[S.c];
+  let text=full(S.p)?DATA[S.p].en+' checklist complete':it[0]+(it[1]?', '+it[1]:'');
+  for(const [r,s] of SAY)text=text.replace(r,s);
+  const u=new SpeechSynthesisUtterance(text.replace(/[A-Z]{2,}/g,m=>m.toLowerCase()));u.lang='en-US';speechSynthesis.speak(u);
+}
+
+function commit(focus=true){
+  save();render();
+  if(focus){
+    const cur=$('list').querySelector('.cur');
+    (full(S.p)?$('go'):cur)?.focus({preventScroll:true});
+    cur?.scrollIntoView({block:'nearest'});
+  }
+  speak();
+}
+function toggle(i){
+  remember();
+  const d=S.done[DATA[S.p].id]??={};
+  if(has(S.p,i)){delete d[i];S.c=i}
+  else{d[i]=Date.now();S.c=pendingFrom(S.p,i)}
+  commit();
+}
+function goTo(p,i){
+  if(p===GA&&S.p!==GA)S.ret=S.p;
+  S.p=Math.max(0,Math.min(GA,p));S.c=i??pendingFrom(S.p,0);$('q').value='';
+  commit();
+  const t=document.querySelector('.head');
+  if(i==null&&t.getBoundingClientRect().top<0)t.scrollIntoView();
+}
+function goAround(){if(S.p===GA)return;remember();delete S.done.goaround;goTo(GA,0);document.querySelector('.head').scrollIntoView()}
+// Após arremeter, a aproximação e o pouso precisam ser refeitos
+function secondApproach(){remember();for(const k of ['goaround','approach','landing'])delete S.done[k];goTo(APP)}
+function newFlight(){remember({fd:S.fd,sb:S.sb});S.fd={};S.sb=null;S.done={};goTo(0)}
+function undo(){if(past.length){Object.assign(S,JSON.parse(past.pop()));$('q').value='';commit()}}
+const step=d=>{if(S.p===GA)return d<0&&goTo(S.ret);const p=S.p+d;if(p>=0&&p<=LAST)goTo(p)};
+function main(){
+  if(!full(S.p))return toggle(has(S.p,S.c)?pendingFrom(S.p,S.c):S.c);
+  if(S.p===GA)return secondApproach();
+  if(S.p<LAST)return goTo(S.p+1);
+  const o=openPhase();
+  o<0?newFlight():goTo(o);
+}
+
+// Ajuda: monta o prompt do item aberto
+const EXTRA=[[/V2|TAKEOFF (DATA|REF)/,'Explique V1, VR e V2, de quais dados dependem e como obtê-las na FMC ou no tablet do PMDG.'],[/APPROACH REF|LANDING FLAPS|FINAL APPROACH SPEED/,'Explique VREF, a correção de vento e como escolher entre flaps 30 e 40.'],[/ALTIMETERS/,'Explique QNH, STD e altitude/nível de transição.'],[/ANTI-ICE/,'Explique em quais condições ligar o antigelo de motor e o de asa.'],[/LNAV|VNAV|LATERAL AND/,'Compare LNAV, HDG SEL, VNAV, LVL CHG e V/S e diga quando usar cada um nesta fase.'],[/IRS/,'Explique o alinhamento, quanto tempo leva e como informar a posição.'],[/AUTOLAND/,'Explique passo a passo um autoland com os dois pilotos automáticos.'],[/^(IDENT|RTE|PERF INIT|DEPARTURES|N1 LIMIT|ARRIVALS|DES FORECASTS|APPROACH REF)/,'Mostre as páginas da FMC, tecla por tecla.'],[/MINIMUMS/,'Explique a diferença entre DA, DH e MDA e onde achar o valor na carta.'],[/STABILIZED/,'Liste os critérios de uma aproximação estabilizada e quando arremeter.']];
+function buildPrompt(){
+  const [p,i]=S.ask,d=DATA[p],it=d.items[i],o=it[3]||{},near=k=>d.items[k]?name(d.items[k]):'',doubt=S.doubt.trim();
+  const fd=GROUPS.flatMap(g=>g[1]).filter(k=>S.fd[k]).map(k=>`${F[k][0].replace(/, °C$/,'')} ${S.fd[k]}${k==='oat'?' °C':''}${HEAVY.includes(k)?' '+S.unit:''}`).join('; ');
+  return [
+`Você é um instrutor experiente do Boeing 737-800 da PMDG no Microsoft Flight Simulator. Estou voando o 737-800 no simulador e preciso de ajuda com um item do checklist.`,
+[`Fase: ${d.title} (${d.en})`,`Item: ${name(it)}`,o.n&&`Nota do checklist: ${o.n}`,i>0&&`Item anterior: ${near(i-1)}`,near(i+1)&&`Próximo item: ${near(i+1)}`,fd&&`Dados do meu voo: ${fd}`].filter(Boolean).join('\n'),
+doubt&&`Minha dúvida: ${doubt}`,
+['Responda em português, de forma curta e prática:',
+'- O que este item significa e por que ele é feito nesta fase.',
+'- Onde fica no cockpit ou em qual página da FMC, com o passo a passo no PMDG.',
+/AS (REQUIRED|NEEDED)/.test(it[1])?'- Em quais situações é necessário e em quais não é.':'- Qual valor, posição ou indicação devo ver para considerar o item feito.',
+'- Erros comuns e o que fazer se não funcionar.',
+...EXTRA.filter(e=>e[0].test(name(it))).map(e=>'- '+e[1])].join('\n'),
+'Se faltar algum dado do voo para responder, me pergunte antes. Não invente números: diga de onde vem cada valor e avise quando não tiver certeza ou quando o simulador for diferente do avião real.'
+  ].filter(Boolean).join('\n\n');
+}
+function fillPrompt(){const t=buildPrompt();$('prompt').value=t;$('gpt').href='https://chatgpt.com/?q='+encodeURIComponent(t);$('hMsg').textContent=''}
+function openHelp(p,i){
+  if(S.ask?.join()!==[p,i].join())S.doubt='';
+  S.ask=[p,i];
+  $('hTitle').textContent=name(DATA[p].items[i]);$('hSub').textContent=DATA[p].title;$('doubt').value=S.doubt;
+  fillPrompt();$('help').showModal();$('help').scrollTop=0;
+}
+async function copyPrompt(){
+  const t=$('prompt');let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true}
+  catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}
+  $('hMsg').textContent=ok?'Copiado. Cole no ChatGPT com Ctrl+V.':'Não foi possível copiar sozinho. O texto está selecionado: use Ctrl+C.';
+}
+
+// Dados do voo
+function openData(){$('alias').value=S.alias;$('sbCard').innerHTML='';plan=null;fillData();$('data').showModal();$('data').scrollTop=0}
+function fillData(){
+  const opt=(list,v)=>list.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
+  $('dForm').innerHTML=`<h3>Avião</h3><div class="grid"><label>Unidade de peso<select data-s="unit">${opt(['kg','lb'],S.unit)}</select></label></div>`+
+  GROUPS.map(([t,ks])=>`<h3>${t}</h3><div class="grid">${ks.map(k=>{const [l,,ex]=F[k],v=S.fd[k]??'';if(k==='rota')return `<textarea data-f="rota" aria-label="Rota" rows="3" placeholder="Ex.: ${ex}" spellcheck="false">${esc(v)}</textarea>`;return `<label>${l}${Array.isArray(ex)?`<select data-f="${k}"><option value="">Escolher</option>${opt(ex,v)}</select>`:`<input data-f="${k}" value="${esc(v)}" placeholder="Ex.: ${ex}" autocomplete="off">`}</label>`}).join('')}</div>`).join('');
+  dataMsgs();
+}
+// Monta a rota com as pontas no formato ICAO/pista, sem DCT solto nas extremidades
+function fullRoute(route,fd){
+  const icao=/^[A-Z]{4}(\/\w+)?$/,end=(a,p)=>a?a+(p?'/'+p:''):'';
+  let t=route.toUpperCase().split(/\s+/).filter(Boolean);
+  if(icao.test(t[0]))t=t.slice(1);
+  if(icao.test(t.at(-1)))t=t.slice(0,-1);
+  while(t[0]==='DCT')t.shift();
+  while(t.at(-1)==='DCT')t.pop();
+  return [end(fd.dep,fd.rwy),...(t.length?t:['DCT']),end(fd.arr,fd.arw)].filter(Boolean).join(' ');
+}
+// Trocar aeroporto ou pista à mão atualiza as pontas da rota
+$('dForm').onchange=e=>{
+  if(!S.fd.rota||!['dep','arr','rwy','arw'].includes(e.target.dataset.f))return;
+  S.fd.rota=fullRoute(S.fd.rota,S.fd);$('dForm').querySelector('[data-f=rota]').value=S.fd.rota;save();render();
+};
+function dataMsgs(){$('dMsg').innerHTML=checks().map(([c,t])=>`<p class="${c}">${esc(t)}</p>`).join('')}
+$('dForm').oninput=e=>{
+  const t=e.target,was=S.unit;
+  if(t.dataset.s)S[t.dataset.s]=t.value;
+  else if(t.dataset.f){const v=t.value.trim();if(v)S.fd[t.dataset.f]=v;else delete S.fd[t.dataset.f]}
+  if(S.unit!==was)for(const k of HEAVY){const w=weight(k);if(!isNaN(w)){S.fd[k]=String(Math.round(S.unit==='kg'?w*.45359237:w/.45359237));$('dForm').querySelector(`[data-f=${k}]`).value=S.fd[k]}}
+  save();dataMsgs();render();
+};
+
+function openLim(){
+  const w=wind(),used=WEIGHTS.filter(r=>!isNaN(weight(r[2])));
+  const bad=checks().filter(c=>/peso|vento|limite/i.test(c[1]));
+  $('lBody').innerHTML=`<div class="msgs">${bad.map(([c,t])=>`<p class="${c}">${esc(t)}</p>`).join('')}</div>
+<h3>Pesos máximos</h3><table><tr><th>737-800</th><th>kg</th><th>lbs</th></tr>
+${WEIGHTS.map(([en,pt,k,[kg,lb]])=>`<tr><td>${en}<small>${pt}${used.some(u=>u[2]===k)?`. Seu voo: ${fmt(weight(k))} ${S.unit}`:''}</small></td><td>${kg.toLocaleString('en-US')}</td><td>${lb}K</td></tr>`).join('')}</table>
+<div class="msgs"><p>Estes são os pesos da versão mais pesada do 737-800. Há versões certificadas com menos, a partir de 70.533 kg na decolagem. Confira os da sua no PMDG.</p></div>
+<h3>Autoland</h3><table>${AUTOLAND.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table>
+<div class="msgs">${w?`<p class="g">Vento no pouso: ${w.head<0?`cauda ${-w.head}`:`proa ${w.head}`} kt, cruzado ${w.cross} kt, calculado pelo ${w.from}.</p>`:'<p class="g">Preencha pista e vento de chegada em Dados do voo para ver proa, cauda e cruzado aqui.</p>'}</div>
+<h3>Flaps</h3><table class="flaps"><tr><th>Posição</th><th>Uso</th><th>Máx. KIAS</th><th>Autoland</th></tr>${FLAPS.map(([p,u,v,a])=>`<tr><td>${p}</td><td>${u}</td><td>${v}</td><td>${a?'Sim':'Não'}</td></tr>`).join('')}</table>`;
+  $('lim').showModal();$('lim').scrollTop=0;
+}
+
+// ---------- SimBrief: a API pública devolve só o último plano gerado na conta ----------
+const str=v=>typeof v==='string'||typeof v==='number'?String(v).trim():''; // campo vazio chega como [] ou {}
+const get=async(u,type)=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});return type==='json'?r.json():r.ok?r.text():''};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?`há ${m} min`:m<2880?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dias`};
+const utc=t=>new Date(t).toLocaleString('pt-BR',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','')+'Z';
+let plan=null;
+// Converte o plano nos campos de "Dados do voo". Só entra o que o plano realmente trouxe.
+function readPlan(o){
+  const g=o.general||{},w=o.weights||{},fu=o.fuel||{},d=o.origin||{},a=o.destination||{},fd={},put=(k,v)=>{v=str(v);if(v)fd[k]=v};
+  const altn=[].concat(o.alternate||[])[0]||{},type=str(o.aircraft?.icaocode||o.aircraft?.icao_code),is738=type==='B738';
+  const runways=x=>[].concat(x?.runway||[]).map(r=>({id:str(r.identifier),course:+str(r.true_course)})).filter(r=>r.id&&r.course);
+  put('dep',d.icao_code);put('arr',a.icao_code);put('altn',altn.icao_code);put('rwy',d.plan_rwy);put('arw',a.plan_rwy);
+  put('cs',o.atc?.callsign);put('sid',g.sid_ident);put('ci',g.costindex);
+  if(fd.dep&&fd.arr)fd.rota=fullRoute(str(g.route),fd);
+  const wd=str(g.avg_wind_dir),ws=str(g.avg_wind_spd);if(wd&&ws)fd.crzw=`${wd.padStart(3,'0')}°/${ws.padStart(3,'0')}`; // o AVG WIND do plano
+  put('oat',[].concat(o.navlog?.fix||o.navlog||[]).find(x=>str(x.ident)==='TOC')?.oat);
+  const alt=+str(g.initial_altitude);if(alt)fd.crz=alt>=18000?'FL'+Math.round(alt/100):String(alt);
+  const ta=+str(d.trans_alt),tl=+str(a.trans_level);if(ta)fd.ta=String(ta);if(tl)fd.tl='FL'+String(Math.round(tl/100)).padStart(3,'0');
+  put('elev',a.elevation);
+  put('zfw',w.est_zfw);put('fuel',fu.plan_ramp);put('tw',w.est_ramp);put('tow',w.est_tow);put('lw',w.est_ldw);
+  const rs=(+str(fu.alternate_burn)||0)+(+str(fu.reserve)||0);if(rs)fd.resv=String(rs);
+  const md=str(d.metar)&&metar(d.metar),ma=str(a.metar)&&metar(a.metar);
+  if(md?.qnh)fd.qnh=md.qnh;
+  if(ma?.qnh)fd.aqnh=ma.qnh;
+  if(ma?.wind&&ma.wind.dir!==null){fd.wdir=String(ma.wind.dir);fd.wspd=String(ma.wind.spd)}
+  const lr=[].concat(o.tlr?.landing?.runway||[]).find(r=>str(r.identifier)===fd.arw);
+  if(lr){put('ils',lr.ils_frequency);put('crs',lr.magnetic_course)}
+  if(is738){
+    const tr=[].concat(o.tlr?.takeoff?.runway||[]).find(r=>str(r.identifier)===fd.rwy);
+    if(tr){put('v1',tr.speeds_v1);put('vr',tr.speeds_vr);put('v2',tr.speeds_v2);const f=str(tr.flap_setting).replace(/\D/g,'');if(F.tofl[2].includes(f))fd.tofl=f}
+    const L=o.tlr?.landing,l=L?.[str(L?.conditions?.surface_condition)==='wet'?'distance_wet':'distance_dry'];
+    if(l){put('vref',l.speeds_vref);const f=str(l.flap_setting).replace(/\D/g,'');if(F.lfl[2].includes(f))fd.lfl=f}
+  }
+  return {fd,is738,type,unit:/^lb/i.test(str(o.params?.units))?'lb':'kg',made:Date.parse(str(o.params?.time_generated)),
+    cpt:str(o.crew?.cpt),reg:str(o.aircraft?.reg),name:str(o.aircraft?.name),off:Date.parse(str(o.times?.sched_out)),
+    sb:{rw:{[fd.dep]:runways(o.tlr?.takeoff),[fd.arr]:runways(o.tlr?.landing)},eta:Date.parse(str(o.times?.est_on))||null}};
+}
+async function fetchPlan(){
+  const id=S.alias.trim(),box=$('sbCard');plan=null;
+  if(!id){box.innerHTML='<div class="msgs"><p>Digite o alias da conta do SimBrief.</p></div>';return $('alias').focus()}
+  $('sbGo').disabled=true;box.innerHTML='<p>Buscando o último voo da conta…</p>';
+  try{
+    const o=await get(`https://www.simbrief.com/api/xml.fetcher.php?${/^\d+$/.test(id)?'userid':'username'}=${encodeURIComponent(id)}&json=v2`,'json');
+    const st=str(o.fetch?.status);
+    if(st!=='Success'){box.innerHTML=`<div class="msgs"><p class="r">${/unknown/i.test(st)?'O SimBrief não conhece esse alias. Confira em SimBrief, Account Settings.':'O SimBrief não devolveu um plano. Resposta: '+esc(st||'vazia')}</p></div>`;return}
+    plan=readPlan(o);drawPlan();
+  }catch{box.innerHTML='<div class="msgs"><p class="r">Não foi possível falar com o SimBrief. Confira a internet e tente de novo.</p></div>'}
+  finally{$('sbGo').disabled=false}
+}
+// Dados digitados que não vêm no plano: só servem se a rota for a mesma
+const leftovers=()=>{const n=plan.fd,f=S.fd,same=(!f.dep||f.dep===n.dep)&&(!f.arr||f.arr===n.arr);return same?[]:Object.keys(f).filter(k=>F[k]&&!n[k])};
+function drawPlan(){
+  const p=plan,f=p.fd,say=k=>F[k][0]||k,swap=Object.keys(f).filter(k=>S.fd[k]&&S.fd[k]!==f[k]),old=leftovers();
+  const miss=['sqk','trim','ialt','min','gaalt',...(f.v1?[]:['v1','vr','v2']),...(f.vref?[]:['vref'])].filter(k=>!S.fd[k]||old.includes(k));
+  const row=(l,v)=>v?`<tr><td>${l}</td><td>${esc(v)}</td></tr>`:'';
+  $('sbCard').innerHTML=`<div class="plan"><p class="rt">${esc(f.dep||'?')} → ${esc(f.arr||'?')}</p><table>${row('Voo',f.cs)}${row('Comandante',p.cpt)}${row('Avião',[p.name||p.type,p.reg].filter(Boolean).join(' · '))}${row('Plano gerado',p.made?`${ago(p.made)} (${utc(p.made)})`:'')}${row('Saída prevista',p.off?utc(p.off):'')}${row('Alternativa',f.altn)}</table>${f.rota?`<p class="route">${esc(f.rota)}</p>`:''}
+<div class="msgs">${p.is738?'':`<p class="r">Este plano é de ${esc(p.type||'outro avião')}, não de um 737-800. As velocidades não serão importadas.</p>`}${Date.now()-p.made>432e5?`<p>Plano gerado ${ago(p.made)}. Confira se é mesmo o de hoje.</p>`:''}${swap.length?`<p>Vai trocar: ${swap.map(k=>`${esc(say(k))} (${esc(S.fd[k])} por ${esc(f[k])})`).join(', ')}.</p>`:''}${old.length?`<p>A rota mudou. Vai apagar do voo anterior: ${old.map(k=>`${esc(say(k))} (${esc(S.fd[k])})`).join(', ')}.</p>`:''}</div>
+<p>Para preencher à mão depois: ${miss.map(k=>esc(say(k))).join(', ')||'nada'}.</p>
+<div class="acts"><button id="sbYes" class="main">É o meu voo</button><button id="sbNo">Não é o meu</button></div></div>`;
+}
+function usePlan(){
+  remember({fd:S.fd,sb:S.sb,unit:S.unit});
+  const keep={...S.fd};for(const k of leftovers())delete keep[k];
+  // pesos digitados que o plano não trouxe acompanham a troca de unidade
+  if(S.unit!==plan.unit)for(const k of HEAVY)if(keep[k]&&!plan.fd[k])delete keep[k];
+  S.unit=plan.unit;S.fd={...keep,...plan.fd};S.sb=plan.sb;plan=null;
+  save();fillData();render();
+  $('sbCard').innerHTML='<div class="msgs"><p class="g">Voo importado. QNH e vento são de quando o plano foi gerado: atualize em METAR. Para voltar atrás, use Desfazer na tela principal.</p></div>';
+}
+$('sbGo').onclick=fetchPlan;
+$('alias').oninput=e=>{S.alias=e.target.value;save()};
+$('alias').onkeydown=e=>{if(e.key==='Enter')fetchPlan()};
+$('sbCard').onclick=e=>{
+  if(e.target.id==='sbYes')usePlan();
+  if(e.target.id==='sbNo'){plan=null;$('sbCard').innerHTML='<div class="msgs"><p>Nada foi alterado. O SimBrief só mostra o último plano da conta: gere o seu de novo e clique em Importar logo em seguida.</p></div>'}
+};
+
+// ---------- METAR e TAF ----------
+const WX={DZ:'garoa',RA:'chuva',SN:'neve',SG:'grãos de neve',PL:'pelotas de gelo',GR:'granizo',GS:'granizo pequeno',IC:'cristais de gelo',UP:'precipitação desconhecida',BR:'névoa úmida',FG:'nevoeiro',FU:'fumaça',HZ:'névoa seca',DU:'poeira',SA:'areia',VA:'cinza vulcânica',SQ:'rajada súbita',PO:'redemoinhos',FC:'tornado ou tromba',SS:'tempestade de areia',DS:'tempestade de poeira'};
+const DESC={TS:'trovoada',SH:'pancadas',FZ:'congelante',MI:'baixo',BC:'em bancos',PR:'parcial',DR:'soprada baixa',BL:'soprada'};
+const COVER={FEW:'Poucas',SCT:'Esparsas',BKN:'Nublado',OVC:'Encoberto',VV:'Visibilidade vertical'};
+function weather(t){
+  const m=t.match(/^([+-]|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)?((?:DZ|RA|SN|SG|PL|GR|GS|IC|UP|BR|FG|FU|HZ|DU|SA|VA|SQ|PO|FC|SS|DS)*)$/);
+  if(!m||!(m[2]||m[3]))return '';
+  const what=(m[3].match(/../g)||[]).map(x=>WX[x]).join(' e '),d=DESC[m[2]];
+  const s=!d?what:!what?d:m[2]==='TS'?`trovoada com ${what}`:m[2]==='SH'?`pancadas de ${what}`:`${what} ${d}`;
+  return s+({'+':' forte','-':' leve',VC:' nas proximidades'}[m[1]]||'');
+}
+// Lê METAR ou um grupo de TAF
+function metar(raw){
+  const r={raw:raw.replace(/=\s*$/,'').trim(),wind:null,vis:null,clouds:[],wx:[],temp:null,dew:null,qnh:'',hpa:null};
+  const body=r.raw.replace(/\b(\d) (\d\/\d)SM/,'$1_$2SM').split(/\s(?:RMK|NOSIG|BECMG|TEMPO)\b/)[0].split(/\s+/);
+  const neg=s=>s[0]==='M'?-s.slice(1):+s;
+  for(const t of body){
+    let m;
+    if(m=t.match(/^(\d{2})(\d{2})(\d{2})Z$/)){
+      const n=new Date();let d=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]);
+      if(d-n>432e5)d=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]);
+      r.time??=d;
+    }
+    else if(m=t.match(/^(VRB|\d{3})P?(\d{2,3})(?:GP?(\d{2,3}))?(KT|MPS|KMH)$/)){const u={KT:1,MPS:1.94384,KMH:.539957}[m[4]];r.wind={dir:m[1]==='VRB'?null:+m[1],spd:Math.round(m[2]*u),gust:m[3]?Math.round(m[3]*u):0}}
+    else if(m=t.match(/^(\d{3})V(\d{3})$/)){if(r.wind)r.wind.vary=[m[1],m[2]]}
+    else if(t==='CAVOK'){r.vis=9999;r.cavok=true}
+    else if(m=t.match(/^(\d{4})(NDV)?$/)){r.vis??=+m[1]}
+    else if(m=t.match(/^([PM])?(?:(\d+)_)?(\d+)(?:\/(\d+))?SM$/)){r.vis??=((+m[2]||0)+m[3]/(m[4]||1))*1609.34;r.sm=(m[1]==='P'?'mais de ':m[1]==='M'?'menos de ':'')+(m[2]?m[2]+' ':'')+m[3]+(m[4]?'/'+m[4]:'')+' SM'}
+    else if(m=t.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3}|\/\/\/)(CB|TCU)?/))r.clouds.push({c:m[1],ft:m[2]==='///'?null:m[2]*100,k:m[3]||''});
+    else if(/^(NSC|NCD|SKC|CLR)$/.test(t))r.clear=true;
+    else if(m=t.match(/^(M?\d{2})\/(M?\d{2})?$/)){r.temp=neg(m[1]);r.dew=m[2]?neg(m[2]):null}
+    else if(m=t.match(/^Q(\d{4})$/)){r.hpa=+m[1];r.qnh=String(r.hpa)}
+    else if(m=t.match(/^A(\d{4})$/)){r.qnh??='';if(!r.qnh){r.qnh=(m[1]/100).toFixed(2);r.hpa=Math.round(m[1]/100*33.8639);r.inch=true}}
+    else{const w=weather(t);if(w)r.wx.push(w)}
+  }
+  const ceil=r.clouds.filter(c=>/BKN|OVC|VV/.test(c.c)&&c.ft!==null).map(c=>c.ft);
+  r.ceil=ceil.length?Math.min(...ceil):null;
+  const sm=r.vis===null?null:r.vis/1609.34,c=r.ceil??1e9;
+  r.cat=sm===null?'':sm<1||c<500?'LIFR':sm<3||c<1000?'IFR':sm<=5||c<=3000?'MVFR':'VFR';
+  return r;
+}
+const visText=r=>r.vis===null?'Sem dado':r.sm||(r.vis>=9999?'10 km ou mais':r.vis>=5000?(r.vis/1000).toLocaleString('pt-BR')+' km':fmt(r.vis)+' m');
+const windText=w=>!w?'Sem dado':!w.spd?'Calmo':`${w.dir===null?'Variável':String(w.dir).padStart(3,'0')+'°'} ${w.spd} kt${w.gust?`, rajada ${w.gust}`:''}`;
+const cloudText=c=>`${COVER[c.c]} ${c.ft===null?'(altura sem dado)':'a '+fmt(c.ft)+' ft'}${c.k?` (${c.k})`:''}`;
+function taf(raw){
+  const t=raw.replace(/=\s*$/,'').replace(/\s+/g,' ').trim(),z=s=>`dia ${s.slice(0,2)}, ${s.slice(2,4)}:${s.slice(4)||'00'}Z`;
+  return t.split(/\s(?=FM\d{6}|BECMG|PROB\d{2}|(?<!PROB\d{2} )TEMPO)/).map((g,i)=>{
+    const per=g.match(/\b(\d{4})\/(\d{4})\b/),fm=g.match(/^FM(\d{6})/),pb=g.match(/^PROB(\d{2})/);
+    const kind=!i?'Previsão':fm?'A partir de':/TEMPO/.test(g)?'Temporário':/^BECMG/.test(g)?'Mudando para':'';
+    const r=metar(g.replace(/^(PROB\d{2}\s?)?(TEMPO|BECMG)?/,''));
+    const said=[r.wind&&'vento '+windText(r.wind).toLowerCase(),r.vis!==null&&'visibilidade '+visText(r),...r.wx,...r.clouds.map(c=>cloudText(c).replace(/^./,x=>x.toLowerCase())),r.cavok&&'sem nuvens baixas'].filter(Boolean).join('; ');
+    return {when:[pb&&`Chance de ${pb[1]}%`,kind,fm?z(fm[1]):per?`${z(per[1])} a ${z(per[2])}`:''].filter(Boolean).join(' · '),said,g};
+  });
+}
+let M={icao:'',rwy:'',list:[],taf:'',state:'',n:0};
+const places=()=>[['dep','Origem','rwy'],['arr','Destino','arw'],['altn','Alternativa','']].map(([k,l,r])=>({icao:(S.fd[k]||'').toUpperCase(),l,k,rwy:S.fd[r]||''})).filter(p=>/^[A-Z][A-Z0-9]{3}$/.test(p.icao));
+const runwaysOf=i=>S.sb?.rw?.[i]||[];
+function openWx(){
+  const p=places(),now=p.find(x=>x.icao===M.icao)||(S.p>=8&&p.find(x=>x.k==='arr'))||p[0];
+  $('wx').showModal();$('wx').scrollTop=0;
+  if(now)loadWx(now.icao);else if(M.icao)loadWx(M.icao);else{drawWx();$('icao').focus()}
+}
+async function loadWx(icao){
+  const n=++M.n;
+  if(icao!==M.icao)M={...M,icao,rwy:places().find(p=>p.icao===icao)?.rwy||runwaysOf(icao)[0]?.id||'',list:[],taf:''};
+  M.state='load';drawWx();
+  const met='https://api.met.no/weatherapi/tafmetar/1.0/',lines=t=>t.split('\n').map(l=>l.replace(/=\s*$/,'').trim()).filter(l=>l.startsWith(icao));
+  const [v,h,t]=await Promise.allSettled([get('https://metar.vatsim.net/metar.php?id='+icao),get(met+'metar.txt?icao='+icao),get(met+'taf.txt?icao='+icao)]);
+  if(n!==M.n)return;
+  const ok=x=>x.status==='fulfilled'?lines(x.value):[];
+  const seen=new Set();
+  M.list=[...ok(v),...ok(h).reverse()].map(metar).filter(r=>r.time&&!seen.has(r.time)&&seen.add(r.time)).sort((a,b)=>b.time-a.time);
+  M.taf=ok(t).at(-1)||'';
+  M.state=M.list.length?'':v.status==='rejected'&&h.status==='rejected'?'net':'none';
+  drawWx();
+}
+const parts=(w,course)=>{const a=(w.dir-course)*Math.PI/180;return {h:Math.round(w.spd*Math.cos(a)),c:Math.round(Math.abs(w.spd*Math.sin(a))),g:w.gust?Math.round(Math.abs(w.gust*Math.sin(a))):0,side:Math.sin(a)>0?'da direita':'da esquerda'}};
+function compass(w,course,id){
+  const at=(d,r)=>{const a=d*Math.PI/180;return `${(110+r*Math.sin(a)).toFixed(1)} ${(110-r*Math.cos(a)).toFixed(1)}`};
+  let s='';
+  for(let d=0;d<360;d+=10)s+=`<path d="M${at(d,102)}L${at(d,d%30?96:90)}" stroke="#a9b5ba" stroke-width="${d%30?1:2}"/>`;
+  for(let d=0;d<360;d+=30){const [x,y]=at(d,77).split(' ');s+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="14" fill="#f3f6f6">${{0:'N',90:'E',180:'S',270:'W'}[d]||d/10}</text>`}
+  if(course)s+=`<g transform="rotate(${course} 110 110)"><rect x="101" y="56" width="18" height="108" fill="#0b0e10" stroke="#f3f6f6"/><path d="M110 74V140" stroke="#f3f6f6" stroke-width="2" stroke-dasharray="8 6"/><text x="110" y="158" text-anchor="middle" font-size="11" fill="#f3f6f6">${esc(id)}</text></g>`;
+  if(w?.spd&&w.dir!==null)s+=`<g transform="rotate(${w.dir} 110 110)"><path d="M110 2V36" stroke="#6fdcf2" stroke-width="4"/><path d="M110 53L99 32H121Z" fill="#6fdcf2"/></g>`;
+  return `<svg viewBox="0 0 220 220" role="img" aria-label="Vento ${esc(windText(w))}${course?', pista '+esc(id):''}">${s}</svg>`;
+}
+function sky(r){
+  const c=r.clouds.filter(x=>x.ft!==null),top=Math.max(5000,Math.ceil(Math.max(0,...c.map(x=>x.ft))*1.15/5000)*5000),y=f=>200-f/top*180;
+  let s='';
+  for(let i=0;i<=5;i++){const f=top/5*i;s+=`<path d="M52 ${y(f)}H330" stroke="#364046"/><text x="46" y="${y(f)+4}" text-anchor="end" font-size="12" fill="#a9b5ba">${fmt(f)}</text>`}
+  for(const x of c){const n={FEW:2,SCT:4,BKN:6,OVC:8,VV:8}[x.c],h=Math.max(20,y(x.ft));
+    for(let i=0;i<n;i++){const cx=68+i*(x.c==='OVC'||x.c==='VV'?24:26);s+=`<path d="M${cx-12} ${h}a7 7 0 0 1 3-13a9 9 0 0 1 17 0a7 7 0 0 1 3 13Z" fill="#dfe6e9"/>`}
+    s+=`<path d="M52 ${h}H330" stroke="#6fdcf2" stroke-dasharray="3 4"/><text x="328" y="${h-5}" text-anchor="end" font-size="13" font-weight="700" fill="#6fdcf2" stroke="#14191c" stroke-width="4" paint-order="stroke">${x.c} ${fmt(x.ft)}${x.k?' '+x.k:''}</text>`}
+  if(!c.length)s+=`<text x="190" y="105" text-anchor="middle" font-size="15" fill="#f3f6f6">${r.cavok||r.clear?'Sem nuvens relevantes':'Sem dado de nuvens'}</text>`;
+  return `<svg viewBox="0 0 340 212" role="img" aria-label="Nuvens: ${esc(c.map(cloudText).join(', ')||'nenhuma relevante')}">${s}</svg>`;
+}
+function drawWx(){
+  const ps=places();
+  $('wxTabs').innerHTML=ps.map(p=>`<button data-i="${p.icao}" aria-pressed="${p.icao===M.icao}">${p.l} ${p.icao}</button>`).join('');
+  $('wxHint').hidden=!!ps.length;
+  const r=M.list[0],b=$('wxBody');
+  if(!r){b.innerHTML=M.state==='load'?`<p>Buscando ${esc(M.icao)}…</p>`:M.state==='net'?'<div class="msgs"><p class="r">Sem resposta dos serviços de meteorologia. Confira a internet e tente de novo.</p></div>':M.state==='none'?`<div class="msgs"><p>Nenhum METAR para ${esc(M.icao)}. Confira o código ICAO, de 4 letras. Aeroportos pequenos podem não publicar.</p></div>`:'';return}
+  const rs=runwaysOf(M.icao),known=rs.find(x=>x.id===M.rwy),num=parseInt(M.rwy),course=known?.course||(num>=1&&num<=36?num*10:0),w=r.wind,calc=w&&w.dir!==null;
+  const mins=Math.round((Date.now()-r.time)/6e4),place=ps.find(p=>p.icao===M.icao);
+  const tile=(v,l,c='')=>`<div class="tile ${c}"><b>${v}</b><span>${l}</span></div>`;
+  const list=rs.length?rs:course?[{id:M.rwy,course}]:[],best=calc&&rs.length>1?Math.max(...rs.map(x=>parts(w,x.course).h)):null;
+  const useful=place&&place.k!=='altn'&&r.qnh;
+  b.innerHTML=`${M.state==='load'?'<p>Atualizando…</p>':''}<p class="raw">${esc(r.raw)}</p>
+<p class="${mins>90?'old':''}">Observado ${ago(r.time)} (${utc(r.time)})${mins>90?'. Está velho: confira o ATIS.':''}</p>
+<div class="tiles">${tile(r.cat||'?',{VFR:'Condição visual',MVFR:'Visual marginal',IFR:'Instrumentos',LIFR:'Instrumentos, muito baixo'}[r.cat]||'Sem dado',r.cat)}${tile(windText(w),w?.vary?`Varia de ${w.vary[0]}° a ${w.vary[1]}°`:'Vento')}${tile(visText(r),'Visibilidade')}${tile(r.ceil===null?'Sem teto':fmt(r.ceil)+' ft','Teto')}${tile(r.temp===null?'Sem dado':`${r.temp} °C`,r.dew===null?'Temperatura':`Orvalho ${r.dew} °C`)}${tile(r.qnh?(r.inch?r.qnh+' inHg':r.qnh+' hPa'):'Sem dado',r.inch?`QNH · ${r.hpa} hPa`:'QNH')}</div>
+${r.wx.length?`<div class="msgs"><p>Tempo presente: ${esc(r.wx.join(', '))}.</p></div>`:''}
+<div class="two"><div>${compass(w,course,M.rwy)}</div><div>${sky(r)}</div></div>
+<div class="grid"><label>Pista${rs.length?`<select id="wxRwy">${rs.map(x=>`<option ${x.id===M.rwy?'selected':''}>${esc(x.id)}</option>`).join('')}</select>`:`<input id="wxRwy" value="${esc(M.rwy)}" placeholder="Ex.: 27R" autocomplete="off">`}</label></div>
+${list.length&&w?(calc?`<table class="rw"><tr><th>Pista</th><th>Proa</th><th>Cruzado</th></tr>${list.map(x=>{const p=parts(w,x.course);return `<tr class="${x.id===M.rwy?'sel':''}"><td>${esc(x.id)}${best!==null&&p.h===best&&w.spd?' <small>mais vento de proa</small>':''}</td><td>${p.h<0?`cauda ${-p.h}`:p.h} kt</td><td>${p.c} kt${p.c?' '+p.side:''}${p.g?` <small>${p.g} kt na rajada</small>`:''}</td></tr>`}).join('')}</table>${rs.length?'':'<p>Calculado pelo número da pista, então pode variar alguns graus.</p>'}`:`<p>Vento variável: considere até ${w.gust||w.spd} kt em qualquer direção.</p>`):''}
+${useful?`<div class="acts"><button id="wxUse" class="main">Usar ${place.k==='dep'?'QNH na saída':'QNH'+(calc?' e vento':'')+' na chegada'}</button></div><p id="wxMsg" role="status"></p>`:''}
+<h3>TAF</h3>${M.taf?`${place?.k==='arr'&&S.sb?.eta?`<p>Sua chegada prevista no plano: ${utc(S.sb.eta)}.</p>`:''}${taf(M.taf).map(g=>`<div class="taf"><b>${esc(g.when)}</b><p>${esc(g.said||'sem mudança decodificada')}</p><p class="raw">${esc(g.g)}</p></div>`).join('')}`:`<p>${M.state==='load'?'Buscando…':'Este aeroporto não tem TAF disponível.'}</p>`}
+<h3>Últimas horas</h3><div class="scroll"><table class="hist"><tr><th>UTC</th><th>Vento</th><th>Visib.</th><th>Teto</th><th>°C</th><th>QNH</th></tr>${M.list.slice(0,8).map(x=>`<tr><td>${new Date(x.time).toISOString().slice(11,16)}</td><td>${windText(x.wind)}</td><td>${visText(x)}</td><td>${x.ceil===null?'Sem teto':fmt(x.ceil)}</td><td>${x.temp??''}</td><td>${x.qnh}</td></tr>`).join('')}</table></div>`;
+}
+$('wxTabs').onclick=e=>{const b=e.target.closest('button');if(b)loadWx(b.dataset.i)};
+$('wxForm').onsubmit=e=>{e.preventDefault();const v=$('icao').value.trim().toUpperCase();
+  if(!/^[A-Z][A-Z0-9]{3}$/.test(v)){M={...M,icao:'',list:[],n:M.n+1,state:''};drawWx();$('wxBody').innerHTML='<div class="msgs"><p>Digite o código ICAO, de 4 letras. Ex.: SBGR.</p></div>';return}
+  loadWx(v);$('icao').value=''};
+$('wxAgain').onclick=()=>M.icao&&loadWx(M.icao);
+$('wxBody').onchange=e=>{if(e.target.id==='wxRwy'){M.rwy=e.target.value.trim().toUpperCase();drawWx()}};
+$('wxBody').onclick=e=>{
+  if(e.target.id!=='wxUse')return;
+  const r=M.list[0],k=places().find(p=>p.icao===M.icao).k;
+  remember({fd:S.fd});S.fd={...S.fd};
+  if(k==='dep')S.fd.qnh=r.qnh;
+  else{S.fd.aqnh=r.qnh;if(r.wind&&r.wind.dir!==null){S.fd.wdir=String(r.wind.dir);S.fd.wspd=String(r.wind.spd)}else{delete S.fd.wdir;delete S.fd.wspd}}
+  save();render();$('wxMsg').textContent='Pronto. Os valores já aparecem nos itens do checklist.';
+};
+
+function flightLog(){
+  const ev=[];
+  DATA.slice(0,GA).forEach((d,p)=>d.items.forEach((it,i)=>{if(it[3]?.t&&has(p,i))ev.push([it[3].t,S.done[d.id][i]])}));
+  const at=Object.fromEntries(ev),dur=(a,b)=>{const m=Math.round((at[b]-at[a])/6e4);return at[a]&&at[b]&&m>=0?`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`:''};
+  const air=dur('Decolagem','Pouso'),blk=dur('Calços fora','Calços');
+  return [...ev.map(([l,t])=>[l,time(t)]),air&&['Tempo de voo',air],blk&&['Tempo total',blk]].filter(Boolean).map(([l,v])=>`<span>${l} <b>${v}</b></span>`).join('');
+}
+
+function render(){
+  const P=DATA[S.p],n=count(S.p),ok=full(S.p),sum=DATA.slice(0,GA).reduce((a,_,p)=>a+count(p),0),q=plain($('q').value.trim());
+  $('total').textContent=`${sum} de ${TOTAL} itens feitos`;
+  document.querySelector('#bar i').style.width=sum/TOTAL*100+'%';
+  const late=p=>S.p<GA&&p<S.p&&!full(p);
+  $('nav').innerHTML=DATA.map((d,p)=>`${p===GA?'<hr>':''}<button data-p="${p}" class="${full(p)?'ok':late(p)?'late':''}" ${p===S.p?'aria-current="step"':''}>${d.title}<span>${count(p)}/${d.items.length}</span></button>`).join('');
+  $('phase').innerHTML=DATA.map((d,p)=>`<option value="${p}">${full(p)?'✓ ':''}${d.title} (${count(p)}/${d.items.length})</option>`).join('');
+  $('phase').value=S.p;
+  $('stops').innerHTML=DATA.slice(0,GA).map((d,p)=>`<button data-p="${p}" title="${d.title}" aria-label="${d.title}, ${count(p)} de ${d.items.length}"></button>`).join('');
+
+  const row=(p,i,search)=>{
+    const it=DATA[p].items[i],[l,a,tip,o]=it,on=has(p,i),chips=(o?.f||[]).filter(k=>!(S.fd.rota&&/^(dep|arr)=/.test(k))).map(shown).filter(Boolean),hd=!search&&DATA[p].heads[i];
+    return `${hd?`<h3 class="${hd[0]==='~'?'mine':''}">${esc(hd.slice(1))}</h3>`:''}<div class="line"><button class="row ${on?'on':''} ${!search&&!ok&&i===S.c?'cur':''}" data-p="${p}" data-i="${i}" ${search?'':`role="checkbox" aria-checked="${on}"`}>${TICK}<span class="body"><span class="top"><b class="${a||l[0]==='-'?'':'call'}">${esc(l)}</b>${a?`<u></u><em>${esc(a)}</em>`:''}</span>${search?`<small>${DATA[p].title}</small>`:''}${o?.n?`<small class="obs">${esc(o.n)}</small>`:''}${S.tips&&tip?`<small>${esc(tip)}</small>`:''}${chips.length?`<span class="chips">${chips.map(c=>`<i>${esc(c)}</i>`).join('')}</span>`:''}</span></button><button class="ask" data-p="${p}" data-i="${i}" aria-label="Ajuda: ${esc(name(it))}" title="Prompt de ajuda para o ChatGPT">?</button></div>`};
+  $('clear').hidden=!!q||!n;$('restart').hidden=!!q||!P.restart;$('log').hidden=!!q;$('log').innerHTML=flightLog();
+  const open=DATA.map((d,p)=>late(p)?d.items.length-count(p):0),miss=open.reduce((a,b)=>a+b,0);
+  $('late').hidden=!!q||!miss;$('late').textContent=`${miss} ${miss>1?'itens pendentes':'item pendente'} antes desta fase. Ir para ${DATA[Math.max(0,open.findIndex(x=>x))].title}`;
+  if(q){
+    const hits=DATA.flatMap((d,p)=>d.items.map((it,i)=>[p,i,plain([it[0],it[1],it[2],it[3]?.n].join(' '))])).filter(h=>h[2].includes(q));
+    $('title').textContent='Resultado da busca';
+    $('status').textContent=hits.length?`${hits.length} ${hits.length>1?'itens':'item'}. Escolha um para ir até a fase.`:'Nenhum item encontrado. Tente o nome em inglês, como aparece no painel.';
+    $('list').innerHTML=hits.map(h=>row(h[0],h[1],true)).join('');
+  }else{
+    $('title').textContent=P.title;
+    $('status').textContent=`${P.en} · `+(ok?`completo às ${time(Math.max(...Object.values(S.done[P.id])))}`:`${n} de ${P.items.length} itens feitos`);
+    $('list').innerHTML=P.items.map((_,i)=>row(S.p,i)).join('');
+  }
+  const o=openPhase(),i=has(S.p,S.c)?pendingFrom(S.p,S.c):S.c;
+  $('go').textContent=!ok?`Marcar ${P.items[i][0].replace(/^-/,'')}`:S.p===GA?'Refazer aproximação e pouso':S.p<LAST?`Ir para ${DATA[S.p+1].title}`:o<0?'Voo completo. Iniciar novo voo':`Voltar aos pendentes: ${DATA[o].title}`;
+  document.querySelector('footer').hidden=!!q;
+  $('prev').textContent=S.p===GA?'Voltar':'Anterior';
+  $('prev').disabled=S.p===0;$('next').disabled=S.p>=LAST;$('undo').disabled=!past.length;
+  $('ga').classList.toggle('hot',S.p>=APP&&S.p<=APP+1);$('ga').disabled=S.p===GA;
+  const bad=checks().length;$('openData').textContent=bad?`Dados do voo (${bad} ${bad>1?'avisos':'aviso'})`:'Dados do voo';$('openData').classList.toggle('warn',!!bad);
+  $('voice').setAttribute('aria-pressed',S.voice);$('tips').setAttribute('aria-pressed',S.tips);
+  draw();
+}
+
+function draw(){
+  const W=$('sky').clientWidth,H=$('sky').clientHeight,ground=H-30,k=W<600?.5:.95,top=W<600?42:66,N=ALT.length;
+  if(!W)return;
+  const pt=ALT.map((a,i)=>[(i+.5)*W/N,ground-a*(ground-top)]);
+  const m=pt.map((p,i)=>{const a=i?p[1]-pt[i-1][1]:0,b=i<LAST?pt[i+1][1]-p[1]:0;return a*b>0?(a+b)/2:0});
+  const dx=W/N/3,seg=i=>`C${pt[i-1][0]+dx} ${pt[i-1][1]+m[i-1]/3} ${pt[i][0]-dx} ${pt[i][1]-m[i]/3} ${pt[i]}`;
+  const line='M'+pt[0]+pt.slice(1).map((_,i)=>seg(i+1)).join('');
+  const hill=(h,v)=>`M0 ${H}L0 ${ground-h*v[0]}`+v.slice(1).map((y,i)=>{const s=W/(v.length-1),x=(i+1)*s;return `C${x-s*.6} ${ground-h*v[i]} ${x-s*.4} ${ground-h*y} ${x} ${ground-h*y}`}).join('')+`L${W} ${H}Z`;
+  const ga=S.p===GA,at=ga?[pt[12][0],ground-(ground-top)*.4]:pt[S.p];
+  const x=Math.max(64*k+4,Math.min(W-64*k-4,at[0])),y=at[1],ang=ga?-14:S.p===6?-13:Math.max(-16,Math.min(10,Math.atan2(m[S.p],W/N)*180/Math.PI));
+  const gear=!ga&&(S.p<6||S.p>=APP),air=ga||ALT[S.p]>0;
+  $('art').innerHTML=`
+<circle cx="${W*.84}" cy="${ground-H*.2}" r="${H*.12}" fill="#ffe3bd"/>
+<path d="${hill(H*.42,[.5,.9,.35,.7,.3,.55,.25,.8,.4])}" fill="#88909a"/>
+<path d="${hill(H*.26,[.8,.3,.7,.2,.4,.15,.6,.3,.9,.5])}" fill="#4c626d"/>
+<rect y="${ground}" width="${W}" height="30" fill="#2a3a40"/>
+<rect y="${ground+3}" width="${W}" height="10" fill="#161c1f"/>
+<path d="M0 ${ground+8}H${W}" stroke="#dfe6e6" stroke-width="1.5" stroke-dasharray="16 14"/>
+<path d="${line}" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".8"/>
+${ga?`<path d="M${pt[APP]}Q${pt[11][0]} ${ground-6} ${at}" fill="none" stroke="#ff4fd8" stroke-width="5" stroke-linecap="round"/>`:S.p?`<path d="M${pt[S.p-1]}${seg(S.p)}" fill="none" stroke="#ff4fd8" stroke-width="5" stroke-linecap="round"/>`:''}
+${pt.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===S.p?7:W<600?4:5.5}" fill="${full(i)?'#5fdc7c':i===S.p?'#ff4fd8':'#14191c'}" stroke="#fff" stroke-width="2"/>`).join('')}
+<g transform="translate(${x} ${y-(gear?22:18)*k-(air?10:0)}) rotate(${ang}) scale(${k})">
+${gear?'<path d="M41 8V18M-7 8V17" stroke="#38434a" stroke-width="2.5"/><circle cx="41" cy="19" r="3.2" fill="#161c1f"/><circle cx="-7" cy="18" r="4.4" fill="#161c1f"/>':''}
+<path d="M-20-10L-36-16L-49-37H-60L-55-7Z" fill="#1f5fa8"/>
+<path d="M-49-37H-60L-59-32H-46Z" fill="#dfe6e9"/>
+<path d="M62 2C59-3 52-10 38-11H-30L-60-8C-63-6-62-3-59-2C-46 5-32 9-12 9H42C54 9 62 7 62 2Z" fill="#fff"/>
+<path d="M62 2C45 5-20 5-59-2C-46 5-32 9-12 9H42C54 9 62 7 62 2Z" fill="#b9c5cb"/>
+<path d="M-38-3L-58-9H-65L-52-1Z" fill="#8e9ca4"/>
+<path d="M54-4L48-8.500L41-8.500L42-4Z" fill="#1d2f39"/>
+<path d="M34-3.500H-40" stroke="#1d2f39" stroke-width="2.600" stroke-dasharray="2.200 2.400"/>
+<path d="M27 8C28 6 26 5 23 5H9L3 9L9 14H23C27 14 28 11 27 8Z" fill="#1f5fa8"/>
+<path d="M27 8C28 6 26 5 23 5V14C27 14 28 11 27 8Z" fill="#dfe6e9"/>
+<path d="M18 4H-6L-31 9L-28 11L4 9Z" fill="#6d7d86"/>
+<path d="M-28 11L-31 9L-40-6H-37Z" fill="#1f5fa8"/>
+</g>`;
+}
+
+$('nav').onclick=$('stops').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.p)};
+$('phase').onchange=e=>goTo(+e.target.value);
+$('list').onclick=e=>{const h=e.target.closest('.ask');if(h)return openHelp(+h.dataset.p,+h.dataset.i);const b=e.target.closest('.row');if(!b)return;$('q').value.trim()?goTo(+b.dataset.p,+b.dataset.i):toggle(+b.dataset.i)};
+$('q').oninput=render;
+$('go').onclick=main;
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('undo').onclick=undo;
+$('reset').onclick=$('restart').onclick=newFlight;
+$('ga').onclick=goAround;
+$('late').onclick=()=>goTo(openPhase());
+$('openData').onclick=openData;
+$('openLim').onclick=openLim;
+$('openWx').onclick=openWx;
+$('clear').onclick=()=>{remember();delete S.done[DATA[S.p].id];S.c=0;commit()};
+$('copy').onclick=copyPrompt;
+$('gpt').onclick=()=>{copyPrompt()}; // copia antes, caso o ChatGPT não preencha o texto pelo link
+$('doubt').oninput=e=>{S.doubt=e.target.value;save();fillPrompt()};
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{
+  if(e.target.closest('[data-close]'))return d.close();
+  if(e.target===d&&e.detail){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}
+};
+$('voice').hidden=!canSpeak;
+$('voice').onclick=()=>{S.voice=!S.voice;save();render();speak()};
+$('tips').onclick=()=>{S.tips=!S.tips;save();render()};
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  const t=e.target;
+  if(t.id==='q'){if(e.key==='Escape'){t.value='';commit()}return}
+  if(e.ctrlKey||e.metaKey||e.altKey||t.tagName==='SELECT')return;
+  const k=e.key.toLowerCase(),n=DATA[S.p].items.length;
+  if(k==='/'){e.preventDefault();return $('q').focus()}
+  const act={g:goAround,d:openData,l:openLim,m:openWx};
+  if(!$('q').value.trim())Object.assign(act,{arrowleft:()=>step(-1),arrowright:()=>step(1),z:undo,h:()=>openHelp(S.p,S.c),
+    arrowdown:()=>{S.c=Math.min(n-1,S.c+1);commit()},arrowup:()=>{S.c=Math.max(0,S.c-1);commit()}});
+  if(Object.hasOwn(act,k)){e.preventDefault();act[k]()}
+  else if((k===' '||k==='enter')&&t.tagName!=='BUTTON'&&!$('q').value.trim()){e.preventDefault();if(!e.repeat)main()}
+});
+
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.done)S={...S,...s};
+  else{const o=JSON.parse(localStorage.getItem('pmdg737-checklist-v1'));if(o)for(const k of ['alias','voice','tips'])if(o[k]!==undefined)S[k]=o[k]}}catch{} // sem dados na chave atual, lê só alias, voz e dicas da chave antiga
+if(!DATA[S.p])S.p=0;
+if(!DATA[S.p].items[S.c])S.c=pendingFrom(S.p,0);
+render();
+new ResizeObserver(draw).observe($('sky'));
+}
+</script>
+</body>
+</html>

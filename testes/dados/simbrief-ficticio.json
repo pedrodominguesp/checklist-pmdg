@@ -1,0 +1,19 @@
+{
+  "fetch": { "status": "Success" },
+  "params": { "time_generated": "2026-01-15T12:00:00Z", "units": "kgs" },
+  "general": { "costindex": "30", "initial_altitude": "36000", "avg_wind_dir": "85", "avg_wind_spd": "24", "route": "DCT NIBRU UZ171 KEVUN DCT", "sid_ident": "TESTE1A" },
+  "origin": { "icao_code": "SBSP", "plan_rwy": "17R", "elevation": "2631", "trans_alt": "7000", "metar": "SBSP 151200Z 14010KT 8000 BKN007 24/21 Q1019" },
+  "destination": { "icao_code": "SBRJ", "plan_rwy": "20L", "elevation": "11", "trans_level": "8000", "metar": "SBRJ 151200Z 17012KT 9999 SCT009 BKN050 27/22 Q1015" },
+  "alternate": { "icao_code": "SBGL" },
+  "atc": { "callsign": "TST1234" },
+  "crew": { "cpt": "PILOTO FICTICIO" },
+  "aircraft": { "icaocode": "B738", "name": "<img src=x onerror=window.XSS=1>", "reg": "PR-TST" },
+  "weights": { "est_zfw": "58000", "est_ramp": "65200", "est_tow": "65000", "est_ldw": "62800" },
+  "fuel": { "plan_ramp": "7200", "alternate_burn": "1100", "reserve": "1139" },
+  "times": { "sched_out": "2026-01-15T14:00:00Z", "est_on": "2026-01-15T14:55:00Z" },
+  "navlog": [ { "ident": "TOC", "oat": "-48" } ],
+  "tlr": {
+    "takeoff": { "runway": [ { "identifier": "17R", "true_course": "147", "flap_setting": "5", "speeds_v1": "138", "speeds_vr": "141", "speeds_v2": "147" }, { "identifier": "35L", "true_course": "327", "flap_setting": "5", "speeds_v1": "136", "speeds_vr": "140", "speeds_v2": "146" } ] },
+    "landing": { "conditions": { "surface_condition": "dry" }, "distance_dry": { "flap_setting": "40", "speeds_vref": "135" }, "runway": [ { "identifier": "20L", "true_course": "175", "magnetic_course": "196", "ils_frequency": [] } ] }
+  }
+}

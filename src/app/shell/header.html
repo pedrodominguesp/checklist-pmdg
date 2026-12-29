@@ -1,0 +1,60 @@
+<!-- Own header: po-page-default renders its title as h2, and the page needs an h1. -->
+<header>
+  <div class="identification">
+    <h1>Boeing 737-800 PMDG</h1>
+    <p>Microsoft Flight Simulator · {{ counter() }}</p>
+  </div>
+  <div class="tools">
+    <po-button
+      class="go-around"
+      [class.hot]="nearLanding()"
+      title="Abrir o checklist de arremetida (G)"
+      p-label="Arremeter"
+      p-danger="true"
+      [p-kind]="nearLanding() ? 'primary' : 'secondary'"
+      [p-disabled]="goingAround()"
+      (p-click)="controller.goAround()"
+    />
+    <po-button
+      class="open-data"
+      [class.warned]="warnings()"
+      title="Velocidades, squawk, pesos e vento do seu voo (D)"
+      [p-label]="dataLabel()"
+      (p-click)="windows.data()"
+    />
+    <po-button
+      title="METAR e TAF dos aeroportos do voo ou de qualquer outro (M)"
+      p-label="METAR"
+      (p-click)="windows.weather()"
+    />
+    <po-button
+      title="Limites de peso e de autoland (L)"
+      p-label="Limites"
+      (p-click)="windows.limits()"
+    />
+    <po-switch
+      title="Mostrar explicação de cada item"
+      p-label-on="Dicas"
+      p-label-off="Dicas"
+      [p-value]="tips()"
+      (keydown.enter)="controller.toggleTips()"
+      (p-change-model)="changeTips($event)"
+    />
+    @if (speechSupported) {
+      <po-switch
+        title="Ler itens em voz alta"
+        p-label-on="Voz"
+        p-label-off="Voz"
+        [p-value]="voice()"
+        (keydown.enter)="controller.toggleVoice()"
+        (p-change-model)="changeVoice($event)"
+      />
+    }
+    <po-button p-label="Desfazer" [p-disabled]="!store.canUndo()" (p-click)="controller.undo()" />
+    <po-button p-label="Novo voo" (p-click)="controller.newFlight()" />
+    <app-theme-toggle />
+  </div>
+</header>
+<div class="bar">
+  <i [style.width.%]="progress()"></i>
+</div>

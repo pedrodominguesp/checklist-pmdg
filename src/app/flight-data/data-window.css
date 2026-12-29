@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.done {
+  --color: var(--color-cockpit-done);
+  --color-hover: var(--color-cockpit-done);
+  --color-pressed: var(--color-cockpit-done);
+  --text-color: var(--color-cockpit-draw-on-bright);
+}

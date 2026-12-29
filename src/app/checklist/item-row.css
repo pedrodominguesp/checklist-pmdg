@@ -1,0 +1,155 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-block-end-color: var(--color-neutral-light-20);
+  background: none;
+  font-size: 1.0625rem;
+  text-align: start;
+}
+
+.row:hover,
+.row.current {
+  background: var(--color-neutral-light-00);
+}
+
+.row.current {
+  border-color: var(--color-neutral-dark-90);
+  border-radius: 6px;
+}
+
+svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--color-cockpit-secondary-text);
+  stroke-width: 2;
+}
+
+svg path {
+  stroke: none;
+}
+
+.body {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+b {
+  min-width: 0;
+  font-weight: 400;
+}
+
+.call {
+  font-weight: 700;
+}
+
+u {
+  flex: 1 1 12px;
+  border-block-end: 2px dotted var(--color-cockpit-draw-leader);
+  text-decoration: none;
+}
+
+em {
+  min-width: 0;
+  max-width: 55%;
+  color: var(--color-cockpit-value);
+  font-style: normal;
+  text-align: end;
+}
+
+small {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--color-cockpit-secondary-text);
+  font-size: 0.875rem;
+}
+
+.note {
+  color: var(--color-cockpit-draw-note);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-block-start: 5px;
+}
+
+i {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--color-cockpit-draw-chip);
+  color: var(--color-cockpit-value);
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.on b,
+.on em {
+  color: var(--color-cockpit-done);
+}
+
+.on svg {
+  stroke: var(--color-cockpit-done);
+}
+
+.on svg path {
+  stroke: var(--color-cockpit-done);
+  stroke-width: 3;
+}
+
+.ask {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-neutral-light-20);
+  border-radius: 50%;
+  background: var(--color-neutral-light-00);
+  color: var(--color-cockpit-value);
+  font-weight: 700;
+}
+
+.ask:hover {
+  border-color: var(--color-cockpit-secondary-text);
+}
+
+@media (max-width: 480px) {
+  .row {
+    gap: 10px;
+    padding-inline: 6px;
+    font-size: 1rem;
+  }
+
+  .top {
+    gap: 8px;
+  }
+}

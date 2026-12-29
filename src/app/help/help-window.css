@@ -1,0 +1,11 @@
+/* The link sits among the buttons of the window, with the same size. */
+.chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-neutral-light-20);
+  border-radius: 6px;
+  text-align: center;
+}

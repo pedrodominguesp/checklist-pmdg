@@ -1,0 +1,44 @@
+<section data-checklist>
+  <div class="head" data-phase-head>
+    <div>
+      <h2>{{ title() }}</h2>
+      <p role="status">{{ status() }}</p>
+    </div>
+    @if (clearable()) {
+      <po-button p-label="Limpar fase" (p-click)="controller.clearPhase()" />
+    }
+  </div>
+  @if (late()) {
+    <button type="button" class="late-notice" (click)="controller.goToFirstOpen()">
+      {{ late() }}
+    </button>
+  }
+  @if (searching()) {
+    @for (hit of search.hits(); track hit.phase + ':' + hit.item) {
+      <app-item-row [phase]="hit.phase" [item]="hit.item" [found]="true" />
+    }
+  } @else {
+    @for (row of rows(); track row.key) {
+      @if (row.heading) {
+        <h3 [class.group]="row.group">{{ row.heading }}</h3>
+      }
+      <app-item-row [phase]="row.phase" [item]="row.item" />
+    }
+  }
+  @if (restartable()) {
+    <po-button
+      class="restart"
+      p-label="Novo voo: reiniciar o checklist"
+      (p-click)="controller.newFlight()"
+    />
+  }
+  @if (log().length) {
+    <div class="log">
+      @for (entry of log(); track entry.label) {
+        <span
+          >{{ entry.label }} <b>{{ entry.value }}</b></span
+        >
+      }
+    </div>
+  }
+</section>

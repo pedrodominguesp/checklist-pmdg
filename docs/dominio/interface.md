@@ -66,3 +66,4 @@ O perfil de altura de cada fase no desenho e a lista de pronúncia.
 ## Dúvidas ligadas a esta área
 
 - DÚVIDA-014: uso sem internet depois da publicação. Adiada.
+- DÚVIDA-021: segurar Enter na linha atual marca vários itens, apesar da IF-07. Fechada em 29/12/2026: manter o comportamento atual.

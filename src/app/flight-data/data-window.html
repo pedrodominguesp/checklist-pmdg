@@ -1,0 +1,65 @@
+<app-dialog #dialog heading="Dados do voo" (closed)="dialogs.close()">
+  <ng-template>
+    <p>O que você preencher aparece no item certo do checklist.</p>
+    <app-simbrief-panel />
+    @for (warning of warnings(); track warning.text) {
+      <app-message [level]="warning.level">{{ warning.text }}</app-message>
+    }
+    <h3>Avião</h3>
+    <div class="grid">
+      <po-select
+        p-label="Unidade de peso"
+        [p-options]="units"
+        [formField]="unit"
+        (p-change)="chooseUnit($event)"
+        [p-label-text-wrap]="true"
+      />
+    </div>
+    @for (group of groups; track group.title) {
+      <h3>{{ group.title }}</h3>
+      <div class="grid">
+        @for (field of group.fields; track field.key) {
+          <div
+            [class.wide]="field.key === 'route'"
+            [attr.data-field]="field.key"
+            (change)="commit(field.key)"
+          >
+            @if (field.key === 'route') {
+              <po-textarea
+                appNativeLabel="Rota"
+                [p-rows]="3"
+                [p-placeholder]="field.example"
+                [formField]="fields.route"
+                (p-change-model)="edit(field.key, $event)"
+              />
+            } @else if (field.options) {
+              <po-select
+                [p-label]="field.label"
+                [p-options]="field.options"
+                [formField]="fields[field.key]"
+                (p-change)="edit(field.key, $event); commit(field.key)"
+                [p-label-text-wrap]="true"
+              />
+            } @else {
+              <po-input
+                [p-label]="field.label"
+                [p-placeholder]="field.example"
+                [p-no-autocomplete]="true"
+                [formField]="fields[field.key]"
+                (p-change-model)="edit(field.key, $event)"
+                [p-label-text-wrap]="true"
+              />
+            }
+          </div>
+        }
+      </div>
+    }
+  </ng-template>
+  <po-button
+    dialogActions
+    class="done"
+    p-kind="primary"
+    p-label="Pronto"
+    (p-click)="dialog.close()"
+  />
+</app-dialog>

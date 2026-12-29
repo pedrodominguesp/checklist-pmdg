@@ -53,7 +53,9 @@ O uso de IA segue as recomendações de [angular.dev/ai](https://angular.dev/ai)
 
 ## Versão Angular
 
-**A migração está em andamento.** A versão Angular ainda tem só a base: a identificação do checklist, o aviso de simulação e a troca entre os temas escuro e claro. Nenhuma função do checklist foi portada. Para voar, use o `737-800.html`.
+**O checklist inteiro foi portado.** A versão Angular tem as mesmas funções do `737-800.html`, com os mesmos textos, mais o tema claro. O HTML continua no repositório como referência até a validação por uma pessoa.
+
+Os dados salvos pela versão HTML não são lidos pela versão Angular: ela começa um voo novo.
 
 Requer Node.js `^22.22.3`, `^24.15.0` ou `26.0.0` em diante, a exigência do Angular 22 instalado.
 
@@ -66,7 +68,11 @@ Requer Node.js `^22.22.3`, `^24.15.0` ou `26.0.0` em diante, a exigência do Ang
 | Verificar o código com o ESLint | `npm run lint` |
 | Gerar a aplicação em `dist/` | `npm run build` |
 
-A interface usa o [PO-UI](https://po-ui.io) 22 como design system, com o tema próprio **cockpit**, em [src/app/theme/](src/app/theme/). As versões do PO-UI são fixas, para que uma mudança visual não entre sem revisão. Os testes unitários comparam textos e cores com o `737-800.html`.
+A interface usa o [PO-UI](https://po-ui.io) 22 como design system, com o tema próprio **cockpit**, em [src/app/theme/](src/app/theme/). As versões do PO-UI são fixas, para que uma mudança visual não entre sem revisão. Os testes unitários executam as funções do próprio `737-800.html` e comparam os resultados com os da versão Angular. Os dados do 737 são gerados do HTML:
+
+```
+node tools/generate-aircraft-data.mjs
+```
 
 ---
 

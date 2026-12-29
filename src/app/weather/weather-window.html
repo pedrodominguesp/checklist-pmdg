@@ -1,0 +1,160 @@
+<app-dialog #dialog heading="METAR e TAF" (closed)="dialogs.close()">
+  <ng-template>
+    <form class="search" (submit)="$event.preventDefault(); search()">
+      <po-input
+        appNativeLabel="Código ICAO do aeroporto"
+        p-placeholder="Outro aeroporto, ex.: SBGR"
+        [p-maxlength]="4"
+        [p-upper-case]="true"
+        [p-no-autocomplete]="true"
+        [formField]="code"
+      />
+      <po-button [p-type]="submit" p-label="Buscar" />
+    </form>
+    <div class="tabs">
+      @for (airport of airports(); track $index) {
+        <button
+          type="button"
+          [attr.aria-pressed]="airport.icao === weather().icao"
+          (click)="session.load(airport.icao)"
+        >
+          {{ airport.label }} {{ airport.icao }}
+        </button>
+      }
+    </div>
+    @if (!airports().length) {
+      <p>
+        Os aeroportos do voo aparecem aqui depois que você importar o SimBrief ou preencher Dados do
+        voo.
+      </p>
+    }
+    @if (view(); as view) {
+      @if (weather().status === 'loading') {
+        <p>Atualizando…</p>
+      }
+      <p class="raw">{{ view.report.raw }}</p>
+      <p [class.old]="view.old">{{ view.observed }}</p>
+      <div class="tiles">
+        @for (tile of view.tiles; track $index) {
+          <div class="tile" [attr.data-category]="tile.category">
+            <b>{{ tile.value }}</b><span>{{ tile.label }}</span>
+          </div>
+        }
+      </div>
+      @if (view.presentWeather) {
+        <app-message>{{ view.presentWeather }}</app-message>
+      }
+      <div class="drawings">
+        <app-compass [wind]="view.report.wind" [course]="view.course" [runway]="weather().runway" />
+        <app-clouds [report]="view.report" />
+      </div>
+      <div class="runway">
+        @if (view.runways.length) {
+          <po-select
+            p-label="Pista"
+            [p-options]="runwayOptions()"
+            [formField]="runway"
+            (p-change)="chooseRunway($event)"
+            [p-label-text-wrap]="true"
+          />
+        } @else {
+          <div (change)="chooseRunway(runway().value())">
+            <po-input
+              p-label="Pista"
+              p-placeholder="Ex.: 27R"
+              [p-no-autocomplete]="true"
+              [formField]="runway"
+              [p-label-text-wrap]="true"
+            />
+          </div>
+        }
+      </div>
+      @if (view.hasTable && view.rows.length) {
+        <table>
+          <tr>
+            <th>Pista</th>
+            <th>Proa</th>
+            <th>Cruzado</th>
+          </tr>
+          @for (row of view.rows; track row.id) {
+            <tr [class.selected]="row.selected">
+              <td>
+                {{ row.id }}
+                @if (row.mostHeadwind) {
+                  <small>mais vento de proa</small>
+                }
+              </td>
+              <td>{{ row.head }}</td>
+              <td>
+                {{ row.cross }}
+                @if (row.gust) {
+                  <small>{{ row.gust }}</small>
+                }
+              </td>
+            </tr>
+          }
+        </table>
+        @if (view.byNumber) {
+          <p>Calculado pelo número da pista, então pode variar alguns graus.</p>
+        }
+      }
+      @if (view.variable) {
+        <p>{{ view.variable }}</p>
+      }
+      @if (view.useLabel) {
+        <po-button class="use" p-kind="primary" [p-label]="view.useLabel" (p-click)="use()" />
+        <p role="status">{{ confirmation() }}</p>
+      }
+      <h3>TAF</h3>
+      @if (forecast().length) {
+        @if (view.arrival) {
+          <p>{{ view.arrival }}</p>
+        }
+        @for (group of forecast(); track $index) {
+          <div class="taf">
+            <b>{{ group.when }}</b>
+            <p>{{ group.said || 'sem mudança decodificada' }}</p>
+            <p class="original">{{ group.original }}</p>
+          </div>
+        }
+      } @else {
+        <p>
+          {{
+            weather().status === 'loading' ? 'Buscando…' : 'Este aeroporto não tem TAF disponível.'
+          }}
+        </p>
+      }
+      <h3>Últimas horas</h3>
+      <po-table
+        [p-columns]="historyColumns"
+        [p-items]="history()"
+        [p-hide-columns-manager]="true"
+        [p-virtual-scroll]="false"
+        p-spacing="small"
+      />
+    } @else {
+      @switch (weather().status) {
+        @case ('loading') {
+          <p>Buscando {{ weather().icao }}…</p>
+        }
+        @case ('net') {
+          <app-message level="limit">
+            Sem resposta dos serviços de meteorologia. Confira a internet e tente de novo.
+          </app-message>
+        }
+        @case ('none') {
+          <app-message>
+            Nenhum METAR para {{ weather().icao }}. Confira o código ICAO, de 4 letras. Aeroportos
+            pequenos podem não publicar.
+          </app-message>
+        }
+        @case ('invalid') {
+          <app-message>Digite o código ICAO, de 4 letras. Ex.: SBGR.</app-message>
+        }
+      }
+    }
+    <p class="sources">Dados: VATSIM e MET Norway. Somente para simulação.</p>
+  </ng-template>
+  <po-button dialogActions p-label="Atualizar" (p-click)="session.refresh()" />
+  <po-button dialogActions p-label="Fechar" (p-click)="dialog.close()" />
+</app-dialog>

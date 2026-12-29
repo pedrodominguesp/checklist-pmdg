@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  position: relative;
+  height: clamp(150px, 25vh, 240px);
+  background: linear-gradient(
+    var(--color-cockpit-draw-sky-top),
+    var(--color-cockpit-draw-sky-middle) 48%,
+    var(--color-cockpit-draw-sky-bottom) 86%
+  );
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sun {
+  fill: var(--color-cockpit-draw-sun);
+}
+.far-hill {
+  fill: var(--color-cockpit-draw-far-hill);
+}
+.near-hill {
+  fill: var(--color-cockpit-draw-near-hill);
+}
+.ground {
+  fill: var(--color-cockpit-draw-ground);
+}
+.runway {
+  fill: var(--color-cockpit-draw-runway);
+}
+.runway-line {
+  stroke: var(--color-cockpit-draw-runway-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 16 14;
+}
+.path {
+  fill: none;
+  stroke: var(--color-cockpit-draw-path);
+  stroke-width: 2.5;
+  stroke-opacity: 0.8;
+}
+.path-active {
+  fill: none;
+  stroke: var(--color-cockpit-draw-path-active);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.dot {
+  fill: var(--color-page-background-color-page);
+  stroke: var(--color-cockpit-draw-path);
+  stroke-width: 2;
+}
+.dot.done {
+  fill: var(--color-cockpit-done);
+}
+.dot.active {
+  fill: var(--color-cockpit-draw-path-active);
+}
+.gear {
+  stroke: var(--color-cockpit-draw-gear);
+  stroke-width: 2.5;
+}
+.wheel {
+  fill: var(--color-cockpit-draw-wheel);
+}
+.tail {
+  fill: var(--color-cockpit-draw-plane-tail);
+}
+.light {
+  fill: var(--color-cockpit-draw-plane-light);
+}
+.hull {
+  fill: var(--color-cockpit-draw-plane-body);
+}
+.shade {
+  fill: var(--color-cockpit-draw-plane-shade);
+}
+.wing {
+  fill: var(--color-cockpit-draw-plane-wing);
+}
+.dark {
+  fill: var(--color-cockpit-draw-plane-dark);
+}
+.windows {
+  stroke: var(--color-cockpit-draw-plane-dark);
+  stroke-width: 2.6;
+  stroke-dasharray: 2.2 2.4;
+}
+.engine {
+  fill: var(--color-cockpit-draw-plane-engine);
+}
+
+.stops {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+}
+
+button {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: color-mix(in srgb, var(--color-cockpit-draw-path) 15%, transparent);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-cockpit-value);
+  outline-offset: -3px;
+}
+
+@media (max-width: 480px) {
+  :host {
+    height: 138px;
+  }
+}

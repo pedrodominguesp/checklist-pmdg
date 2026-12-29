@@ -1,0 +1,28 @@
+<div class="find">
+  <div data-search>
+    <po-search [p-literals]="searchLiterals" (p-change-model)="search.type($event)" />
+  </div>
+  <po-select
+    class="phase-select"
+    [p-options]="options()"
+    [formField]="selected"
+    appNativeLabel="Fase do voo"
+    (p-change)="choose($event)"
+  />
+</div>
+<nav aria-label="Fases do voo">
+  @for (phase of phases(); track phase.index) {
+    @if (phase.goAround) {
+      <hr />
+    }
+    <button
+      type="button"
+      [class.ok]="phase.complete"
+      [class.late]="phase.late"
+      [attr.aria-current]="phase.current ? 'step' : null"
+      (click)="controller.goTo(phase.index)"
+    >
+      {{ phase.title }}<span>{{ phase.count }}</span>
+    </button>
+  }
+</nav>

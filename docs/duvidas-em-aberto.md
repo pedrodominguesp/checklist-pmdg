@@ -4,7 +4,9 @@ Regra de uso em [CLAUDE.md](../CLAUDE.md). Só uma pessoa fecha uma dúvida. Dú
 
 ## Abertas
 
-Nenhuma no momento.
+| Nº | Dúvida | Quem responde |
+|---|---|---|
+| — | Nenhuma no momento. | — |
 
 ## Adiadas para depois da migração
 
@@ -39,3 +41,4 @@ Respondidas pelo responsável pelo projeto em 28/12/2026, salvo quando a respost
 | DÚVIDA-018 | O app usa o PO-UI? Em quais partes? | Sim, como design system: janelas, formulários, botões, seletores e tema próprio pelo `PoThemeService`. O que é animado, lúdico ou não existe no PO-UI pode ser próprio ou vir de outra fonte, com os mesmos tokens (29/12/2026). |
 | DÚVIDA-019 | A paridade vale também para a aparência? | Não. Vale para o comportamento. A aparência segue o PO-UI com o tema cockpit, mantendo as cores e seus significados (29/12/2026). |
 | DÚVIDA-020 | O tema claro entra na migração ou depois? | Na migração. As cores e o botão de troca ficam a critério do agente, dentro da liberdade criativa definida no CLAUDE.md (29/12/2026). |
+| DÚVIDA-021 | A IF-07 diz que segurar Espaço ou Enter não repete. No HTML, isso vale só com o foco fora dos botões. Depois de marcar um item, o foco fica na linha atual, e segurar Enter nela marca vários itens seguidos. Medido nas duas versões em 29/12/2026: a Angular reproduz o HTML (DÚVIDA-001). Vale a regra ou o comportamento? | Manter o comportamento do código atual (29/12/2026). |

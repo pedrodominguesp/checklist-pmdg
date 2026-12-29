@@ -1,27 +1,69 @@
 # Checklist 737-800
 
-Checklist interativo do Boeing 737-800 da PMDG para o Microsoft Flight Simulator, em português. **Somente para simulação. Não use em voo real.**
+Boas-vindas ao **Checklist 737-800**, um checklist interativo do Boeing 737-800 da PMDG para o Microsoft Flight Simulator, feito para acompanhar voos simulados do dia a dia, da preparação da cabine ao desligamento.
 
-## Usar
+> [!WARNING]
+> Somente para simulação. Não use em voo real.
 
-Abra `737-800.html` no navegador. Não precisa instalar nada.
+Este repositório foi construído para servir de **projeto de estudo didático para Engenharia AI-Native**, demonstrando como levar uma página HTML estática até uma aplicação Angular moderna, de forma colaborativa com um agente de inteligência artificial.
+
+---
+
+## Objetivos Educacionais & Desenvolvimento Agêntico
+
+Este projeto não segue o caminho tradicional de desenvolvimento. Ele é uma demonstração prática da transição de uma página estática até o código de produção, com fluxos de trabalho dirigidos por IA e decisões tomadas por uma pessoa.
+
+O ponto de partida é o [737-800.html](737-800.html), uma página única que já funciona, com 245 itens de checklist e testes de tela. O desafio é migrar para Angular sem mudar o comportamento:
+
+```mermaid
+graph TD
+    A["HTML estático em uso<br/>737-800.html"] -- "O agente extrai as regras" --> B["Domain carrier<br/>regras de cada área"]
+    B -- "O que não está definido" --> C["Dúvida registrada"]
+    C -- "Uma pessoa responde" --> B
+    B -- "OpenSpec" --> D["Especificação e tarefas"]
+    D -- "Claude Code, MCP e skills do Angular" --> E["Angular"]
+    E -- "Comparação com o HTML" --> F["Paridade comprovada por testes"]
+```
+
+### O agente coordena, não decide
+
+Quando falta uma definição, um modelo de linguagem tende a escolher uma resposta plausível e seguir em frente. Aqui a regra é a oposta:
+
+1. O agente registra a dúvida e aponta quem precisa responder.
+2. A tarefa que depende dela fica bloqueada.
+3. Só uma pessoa fecha a dúvida, e a resposta fica registrada.
+
+O resultado está em [docs/duvidas-em-aberto.md](docs/duvidas-em-aberto.md): cada decisão do projeto, com a pergunta que a originou.
+
+### Ferramentas de IA & Extensibilidade Agêntica
+
+| Ferramenta | Papel no projeto | Onde ver |
+|---|---|---|
+| Claude Code | Agente de desenvolvimento | [CLAUDE.md](CLAUDE.md), com as regras que ele segue |
+| Boas práticas do Angular | Padrões de código lidos em toda sessão | [best-practices.md](best-practices.md) |
+| [Skills do Angular](https://github.com/angular/skills) | Orientação oficial para gerar código Angular atual | [.claude/skills/](.claude/skills/), com versão fixada em [skills-lock.json](skills-lock.json) |
+| MCP do Angular CLI | Dá ao agente acesso à documentação e aos comandos do Angular | [.mcp.json](.mcp.json) |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Especificação antes do código | [openspec/](openspec/) |
+| Domain carriers | Regras de domínio de cada área, escritas antes da especificação | [docs/dominio/](docs/dominio/README.md) |
+
+O uso de IA segue as recomendações de [angular.dev/ai](https://angular.dev/ai). O conceito de domain carrier vem de [AI-Augmented Domain-Driven Design](https://github.com/PacktPublishing/AI-Augmented-Domain-Driven-Design), de Alberto Acerbis e Alessandro Colla.
+
+---
+
+## O checklist
 
 - 15 fases de voo, mais a arremetida
 - Importação do último plano do SimBrief pelo alias da conta
 - METAR e TAF dos aeroportos do voo ou de qualquer outro
 - Avisos de peso, velocidades, vento e squawk
 - Leitura em voz alta e atalhos de teclado, listados no rodapé da página
+- Ajuda por item, com um prompt pronto para levar ao ChatGPT
 
-SimBrief e METAR precisam de internet. O resto funciona sem conexão.
+### Usar
 
-## Arquivos
+Abra `737-800.html` no navegador. Não precisa instalar nada. SimBrief e METAR precisam de internet; o resto funciona sem conexão.
 
-| Caminho | Conteúdo |
-|---|---|
-| `737-800.html` | Checklist do 737-800 |
-| `testes/` | Testes de tela, com dados fictícios |
-
-## Testar
+### Testar
 
 Requer Node.js 22 ou mais novo e Chrome ou Edge. Não há dependências para instalar.
 
@@ -29,22 +71,10 @@ Requer Node.js 22 ou mais novo e Chrome ou Edge. Não há dependências para ins
 node --test testes/interface.test.js
 ```
 
-Se o navegador não for encontrado, defina `CHROME_PATH` com o caminho dele.
-
-## Como este projeto é desenvolvido com IA
-
-O checklist está sendo migrado para Angular com apoio de agentes de IA, seguindo as recomendações de [angular.dev/ai](https://angular.dev/ai). A regra principal: o agente não decide o que ninguém definiu. Ele registra a dúvida, e uma pessoa responde.
-
-| Evidência | O que mostra |
-|---|---|
-| [CLAUDE.md](CLAUDE.md) | As regras do agente, incluindo a de não decidir sozinho |
-| [best-practices.md](best-practices.md) | Padrões de código do Angular para ferramentas de IA |
-| [docs/duvidas-em-aberto.md](docs/duvidas-em-aberto.md) | As decisões tomadas por uma pessoa, uma a uma |
-| [Skills do Angular](.claude/skills/) e [skills-lock.json](skills-lock.json) | Skills oficiais de [angular/skills](https://github.com/angular/skills), com versão fixada |
-| [.mcp.json](.mcp.json) | O servidor MCP do Angular CLI configurado no projeto |
-| [testes/](testes/) | O comportamento atual, referência para a migração |
-| Domain carriers e especificações OpenSpec (a criar) | Regras de cada área e especificação antes do código |
+Os testes abrem a página em um navegador real, com SimBrief e meteorologia simulados e dados fictícios. Se o navegador não for encontrado, defina `CHROME_PATH` com o caminho dele.
 
 ## Créditos
 
-Inspirado no trabalho de ElectroxSoldier. Dados de meteorologia: VATSIM e MET Norway (CC BY 4.0). Planos de voo: SimBrief, da Navigraph. Projeto sem vínculo com Boeing, PMDG ou Navigraph.
+Checklist inspirado no trabalho de ElectroxSoldier. Proposta didática inspirada no [Culling Games Control Panel](https://github.com/alvarocamillont/Culling-Games-Control-Panel), de Alvaro Camillo Neto.
+
+Dados de meteorologia: VATSIM e MET Norway (CC BY 4.0). Planos de voo: SimBrief, da Navigraph. Projeto sem vínculo com Boeing, PMDG ou Navigraph.

@@ -50,6 +50,8 @@ Cada elemento de tela segue esta ordem (DÚVIDA-018):
 - *Alternativa: PO-UI em tudo.* Forçaria componentes prontos a fazer o que não foram feitos para fazer.
 - *Alternativa: só componentes próprios.* Mais leve, mas sem padrão pronto para o projeto crescer.
 
+A documentação de componentes, tokens e tema vem do MCP `po-ui`, e não da memória do agente. Se ela divergir da versão instalada, vale a versão instalada, e a divergência é informada.
+
 As versões do PO-UI são fixas, sem atualização automática, para que uma mudança visual nunca entre sem revisão. O `zone.js` não é carregado na aplicação.
 
 ### Tema cockpit

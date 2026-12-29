@@ -1,0 +1,70 @@
+header,
+.bar {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px max(16px, 2.5vw);
+}
+
+.identification {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  color: var(--color-cockpit-secondary-text);
+  font-size: 0.875rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+po-switch {
+  flex: none;
+  width: auto;
+}
+
+.open-data.warned {
+  --color: var(--color-cockpit-caution);
+  --text-color: var(--color-cockpit-caution);
+}
+
+.bar {
+  height: 6px;
+  max-width: none;
+  background: var(--color-cockpit-draw-deep);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-cockpit-done);
+  transition: width 0.25s;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-block: 10px;
+  }
+
+  .identification {
+    flex-basis: 100%;
+  }
+}

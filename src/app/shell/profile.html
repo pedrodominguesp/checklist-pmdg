@@ -1,0 +1,54 @@
+<svg aria-hidden="true">
+  @if (drawing(); as d) {
+    <circle class="sun" [attr.cx]="d.sun.x" [attr.cy]="d.sun.y" [attr.r]="d.sun.r" />
+    <path class="far-hill" [attr.d]="d.farHill" />
+    <path class="near-hill" [attr.d]="d.nearHill" />
+    <rect class="ground" [attr.y]="d.ground" [attr.width]="d.width" height="30" />
+    <rect class="runway" [attr.y]="d.ground + 3" [attr.width]="d.width" height="10" />
+    <path class="runway-line" [attr.d]="'M0 ' + (d.ground + 8) + 'H' + d.width" />
+    <path class="path" [attr.d]="d.line" />
+    @if (d.active) {
+      <path class="path-active" [attr.d]="d.active" />
+    }
+    @for (dot of d.dots; track $index) {
+      <circle
+        class="dot"
+        [class]="dot.state"
+        [attr.cx]="dot.cx"
+        [attr.cy]="dot.cy"
+        [attr.r]="dot.r"
+      />
+    }
+    <g class="plane" [attr.transform]="d.plane">
+      @if (d.gear) {
+        <path class="gear" d="M41 8V18M-7 8V17" />
+        <circle class="wheel" cx="41" cy="19" r="3.2" />
+        <circle class="wheel" cx="-7" cy="18" r="4.4" />
+      }
+      <path class="tail" d="M-20-10L-36-16L-49-37H-60L-55-7Z" />
+      <path class="light" d="M-49-37H-60L-59-32H-46Z" />
+      <path
+        class="hull"
+        d="M62 2C59-3 52-10 38-11H-30L-60-8C-63-6-62-3-59-2C-46 5-32 9-12 9H42C54 9 62 7 62 2Z"
+      />
+      <path class="shade" d="M62 2C45 5-20 5-59-2C-46 5-32 9-12 9H42C54 9 62 7 62 2Z" />
+      <path class="wing" d="M-38-3L-58-9H-65L-52-1Z" />
+      <path class="dark" d="M54-4L48-8.500L41-8.500L42-4Z" />
+      <path class="windows" d="M34-3.500H-40" />
+      <path class="tail" d="M27 8C28 6 26 5 23 5H9L3 9L9 14H23C27 14 28 11 27 8Z" />
+      <path class="light" d="M27 8C28 6 26 5 23 5V14C27 14 28 11 27 8Z" />
+      <path class="engine" d="M18 4H-6L-31 9L-28 11L4 9Z" />
+      <path class="tail" d="M-28 11L-31 9L-40-6H-37Z" />
+    </g>
+  }
+</svg>
+<div class="stops" role="group" aria-label="Fases no perfil de voo">
+  @for (stop of stops(); track stop.index) {
+    <button
+      type="button"
+      [title]="stop.title"
+      [attr.aria-label]="stop.label"
+      (click)="controller.goTo(stop.index)"
+    ></button>
+  }
+</div>

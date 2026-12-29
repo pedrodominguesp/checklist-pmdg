@@ -1,0 +1,43 @@
+<app-dialog #dialog heading="Limites" (closed)="dialogs.close()">
+  <ng-template>
+    @for (warning of warnings; track warning.text) {
+      <app-message [level]="warning.level">{{ warning.text }}</app-message>
+    }
+    <h3>Pesos máximos</h3>
+    <po-table
+      [p-columns]="weightColumns"
+      [p-items]="weights"
+      [p-hide-columns-manager]="true"
+      [p-virtual-scroll]="false"
+      [p-text-wrap]="true"
+    >
+      <ng-template p-table-cell-template [p-property]="'name'" let-row="row">
+        {{ row.name }}<small>{{ row.detail }}</small>
+      </ng-template>
+    </po-table>
+    <app-message>
+      Estes são os pesos da versão mais pesada do 737-800. Há versões certificadas com menos, a
+      partir de 70.533 kg na decolagem. Confira os da sua no PMDG.
+    </app-message>
+    <h3>Autoland</h3>
+    <table class="pairs">
+      @for (limit of autoland; track limit.name) {
+        <tr>
+          <th>{{ limit.name }}</th>
+          <td>{{ limit.value }}</td>
+        </tr>
+      }
+    </table>
+    <app-message level="done">{{ landingWindText() }}</app-message>
+    <h3>Flaps</h3>
+    <po-table
+      class="flaps"
+      [p-columns]="flapColumns"
+      [p-items]="flaps"
+      [p-hide-columns-manager]="true"
+      [p-virtual-scroll]="false"
+      [p-text-wrap]="true"
+    />
+  </ng-template>
+  <po-button dialogActions p-label="Fechar" (p-click)="dialog.close()" />
+</app-dialog>

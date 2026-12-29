@@ -1,0 +1,152 @@
+.search {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-neutral-light-20);
+  border-radius: 6px;
+  background: var(--color-neutral-light-00);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs [aria-pressed='true'] {
+  border-color: var(--color-cockpit-value);
+  background: var(--color-cockpit-value);
+  color: var(--color-cockpit-draw-on-bright);
+  font-weight: 700;
+}
+
+.raw {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--color-page-background-color-page);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.old {
+  color: var(--color-cockpit-caution);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-block: 12px;
+}
+
+.tile {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--color-page-background-color-page);
+}
+
+.tile b,
+.tile span,
+small {
+  display: block;
+}
+
+.tile b {
+  font-size: 1.125rem;
+}
+
+.tile span,
+small,
+.original {
+  color: var(--color-cockpit-secondary-text);
+  font-size: 0.875rem;
+}
+
+[data-category='VFR'] b {
+  color: var(--color-cockpit-done);
+}
+
+[data-category='MVFR'] b {
+  color: var(--color-cockpit-value);
+}
+
+[data-category='IFR'] b {
+  color: var(--color-cockpit-limit);
+}
+
+[data-category='LIFR'] b {
+  color: var(--color-cockpit-active);
+}
+
+.drawings {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 16px;
+  margin-block: 16px;
+}
+
+table {
+  width: 100%;
+  margin-block-start: 10px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-block-end: 1px solid var(--color-neutral-light-20);
+  text-align: end;
+}
+
+th:first-child,
+td:first-child {
+  text-align: start;
+}
+
+.selected td {
+  background: var(--color-cockpit-draw-chip);
+}
+
+.use {
+  margin-block-start: 18px;
+}
+
+.taf {
+  padding-block: 10px;
+  border-block-end: 1px solid var(--color-neutral-light-20);
+}
+
+.taf p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.sources {
+  margin-block-start: 14px;
+  color: var(--color-cockpit-secondary-text);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .drawings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}

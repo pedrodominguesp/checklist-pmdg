@@ -1,0 +1,69 @@
+<h3>SimBrief</h3>
+<form class="search" (submit)="$event.preventDefault(); fetch()">
+  <po-input
+    appNativeLabel="Alias do SimBrief"
+    p-placeholder="Alias da conta do SimBrief"
+    [p-no-autocomplete]="true"
+    [formField]="alias"
+    (p-change-model)="type($event)"
+  />
+  <po-button [p-type]="submit" p-label="Importar do SimBrief" [p-disabled]="session.busy()" />
+</form>
+<div role="status">
+  @switch (session.view().kind) {
+    @case ('loading') {
+      <p>Buscando o último voo da conta…</p>
+    }
+    @case ('refused') {
+      <app-message>
+        Nada foi alterado. O SimBrief só mostra o último plano da conta: gere o seu de novo e clique
+        em Importar logo em seguida.
+      </app-message>
+    }
+    @case ('imported') {
+      <app-message level="done">
+        Voo importado. QNH e vento são de quando o plano foi gerado: atualize em METAR. Para voltar
+        atrás, use Desfazer na tela principal.
+      </app-message>
+    }
+  }
+  @if (message(); as message) {
+    <app-message [level]="message.error ? 'limit' : 'caution'">{{ message.text }}</app-message>
+  }
+  @if (card(); as card) {
+    <div class="plan">
+      <p class="route-ends">{{ card.route }}</p>
+      <table>
+        @for (row of card.rows; track row[0]) {
+          <tr>
+            <th>{{ row[0] }}</th>
+            <td>{{ row[1] }}</td>
+          </tr>
+        }
+      </table>
+      @if (card.fullRoute) {
+        <p class="full-route">{{ card.fullRoute }}</p>
+      }
+      @if (card.wrongType) {
+        <app-message level="limit">
+          Este plano é de {{ card.wrongType }}, não de um 737-800. As velocidades não serão
+          importadas.
+        </app-message>
+      }
+      @if (card.age) {
+        <app-message>Plano gerado {{ card.age }}. Confira se é mesmo o de hoje.</app-message>
+      }
+      @if (card.replacedText) {
+        <app-message>Vai trocar: {{ card.replacedText }}.</app-message>
+      }
+      @if (card.erasedText) {
+        <app-message>A rota mudou. Vai apagar do voo anterior: {{ card.erasedText }}.</app-message>
+      }
+      <p>Para preencher à mão depois: {{ card.toFillText }}.</p>
+      <div class="answers">
+        <po-button p-kind="primary" p-label="É o meu voo" (p-click)="session.confirm()" />
+        <po-button p-label="Não é o meu" (p-click)="session.refuse()" />
+      </div>
+    </div>
+  }
+</div>

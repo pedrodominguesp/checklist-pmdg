@@ -1,0 +1,38 @@
+.search {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan {
+  margin-block-start: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--color-page-background-color-page);
+}
+
+.route-ends {
+  margin: 0 0 8px;
+  color: var(--color-cockpit-value);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.full-route {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

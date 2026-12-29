@@ -1,6 +1,6 @@
 import { PoTheme, PoThemeA11yEnum, PoThemeTokens } from '@po-ui/ng-components';
 
-import { COCKPIT_PALETTE } from './palette';
+import { COCKPIT_DRAWING, COCKPIT_PALETTE } from './palette';
 
 export type ThemeMode = keyof typeof COCKPIT_PALETTE;
 
@@ -83,6 +83,16 @@ const NEUTRALS = {
 
 const FONT = "'B612', Verdana, sans-serif";
 
+/** `skyTop` becomes `--color-cockpit-draw-sky-top`. */
+function drawingTokens(mode: ThemeMode): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(COCKPIT_DRAWING[mode]).map(([name, color]) => [
+      `--color-cockpit-draw-${name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`,
+      color,
+    ]),
+  );
+}
+
 export function themeTokens(mode: ThemeMode): PoThemeTokens {
   const palette = COCKPIT_PALETTE[mode];
   const { brand, done, caution, limit } = SCALES[mode];
@@ -124,6 +134,7 @@ export function themeTokens(mode: ThemeMode): PoThemeTokens {
       '--color-cockpit-caution': palette.caution,
       '--color-cockpit-limit': palette.limit,
       '--color-cockpit-secondary-text': palette.secondaryText,
+      ...drawingTokens(mode),
     },
   } as PoThemeTokens;
 }

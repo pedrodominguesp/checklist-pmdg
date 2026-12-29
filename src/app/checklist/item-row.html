@@ -1,0 +1,47 @@
+<button
+  type="button"
+  class="row"
+  [class.on]="done()"
+  [class.current]="current()"
+  [attr.role]="found() ? null : 'checkbox'"
+  [attr.aria-checked]="found() ? null : done()"
+  (click)="press()"
+>
+  <svg viewBox="0 0 26 26" aria-hidden="true">
+    <rect x="2" y="2" width="22" height="22" rx="3" />
+    <path d="M7 13.5l4.5 4.5L20 8.5" />
+  </svg>
+  <span class="body">
+    <span class="top">
+      <b [class.call]="call()">{{ data().name }}</b>
+      @if (data().action) {
+        <u></u><em>{{ data().action }}</em>
+      }
+    </span>
+    @if (found()) {
+      <small>{{ phaseTitle() }}</small>
+    }
+    @if (data().note) {
+      <small class="note">{{ data().note }}</small>
+    }
+    @if (tip()) {
+      <small>{{ tip() }}</small>
+    }
+    @if (values().length) {
+      <span class="chips">
+        @for (value of values(); track $index) {
+          <i>{{ value }}</i>
+        }
+      </span>
+    }
+  </span>
+</button>
+<button
+  type="button"
+  class="ask"
+  title="Prompt de ajuda para o ChatGPT"
+  [attr.aria-label]="'Ajuda: ' + name()"
+  (click)="help()"
+>
+  ?
+</button>

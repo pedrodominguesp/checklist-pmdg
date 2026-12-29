@@ -7,3 +7,95 @@ body {
   font-family: var(--font-family-theme);
   line-height: 1.45;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding: 16px 0 110px;
+}
+
+body {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cockpit-value);
+  outline-offset: 2px;
+}
+
+/* PO-UI cuts long window titles with an ellipsis; item names must stay whole. */
+.po-modal-title.po-text-ellipsis,
+.po-modal-title .po-text-ellipsis {
+  white-space: normal;
+}
+
+table small {
+  display: block;
+  color: var(--color-cockpit-secondary-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Name and value lists inside windows: po-info adds a colon to every label. */
+po-modal table:not(.po-table) th,
+po-modal table:not(.po-table) td {
+  padding: 8px 10px;
+  border-block-end: 1px solid var(--color-neutral-light-20);
+  text-align: end;
+}
+
+po-modal table:not(.po-table) th:first-child,
+po-modal table:not(.po-table) td:first-child {
+  text-align: start;
+}
+
+po-modal table:not(.po-table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+po-modal table:not(.po-table) :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The tables of the windows have to fit a phone, as in the HTML (IF-01): only the
+   first column breaks, so a number is never cut in two. */
+@media (max-width: 560px) {
+  po-modal .po-modal-content :is(.po-modal-header, .po-modal-body, po-modal-footer) {
+    padding-inline: 12px;
+  }
+
+  po-modal .po-table :is(th, td) {
+    padding-inline: 4px !important;
+    font-size: 0.75rem;
+  }
+
+  po-modal .po-table :is(th, td) * {
+    padding-inline: 0 !important;
+  }
+
+  po-modal .flaps .po-table :is(th, td),
+  po-modal .flaps .po-table :is(th, td) *,
+  po-modal .po-table tr > :first-child,
+  po-modal .po-table tr > :first-child * {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The window takes the focus when it has nothing better to focus. */
+.po-modal-content:focus-visible {
+  outline: none;
+}

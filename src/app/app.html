@@ -1,11 +1,36 @@
-<!-- Own header: po-page-default renders its title as h2, and the page needs an h1. -->
-<header>
-  <div class="identification">
-    <h1>Boeing 737-800 PMDG</h1>
-    <p>Microsoft Flight Simulator</p>
-  </div>
-  <app-theme-toggle />
-</header>
+<app-header />
 <main>
-  <p class="warning">Somente para simulação. Não use em voo real.</p>
+  <app-profile />
+  <div class="content">
+    <app-phase-nav />
+    <app-checklist-view />
+  </div>
+  <div class="note">
+    <p class="keys">
+      <kbd>Espaço</kbd> marca e avança · <kbd>↑</kbd>&ngsp;<kbd>↓</kbd> item ·
+      <kbd>←</kbd>&ngsp;<kbd>→</kbd> fase · <kbd>G</kbd> arremeter · <kbd>D</kbd> dados ·
+      <kbd>M</kbd> METAR · <kbd>L</kbd> limites · <kbd>H</kbd> ajuda do item · <kbd>Z</kbd> desfaz ·
+      <kbd>/</kbd> busca
+    </p>
+    <p>
+      Checklist próprio do 737-800, versão 1.0. Inspirado no trabalho de ElectroxSoldier. Sem
+      vínculo com Boeing ou PMDG. Somente para simulação. Não use em voo real.
+    </p>
+  </div>
 </main>
+<app-footer-bar />
+
+@switch (dialogs.open()) {
+  @case ('data') {
+    <app-data-window />
+  }
+  @case ('weather') {
+    <app-weather-window />
+  }
+  @case ('limits') {
+    <app-limits-window />
+  }
+  @case ('help') {
+    <app-help-window />
+  }
+}

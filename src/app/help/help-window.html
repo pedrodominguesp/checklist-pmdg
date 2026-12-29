@@ -1,0 +1,32 @@
+<app-dialog #dialog [heading]="title" (closed)="dialogs.close()">
+  <ng-template>
+    <p>{{ subtitle }}</p>
+    <po-input
+      p-label="Sua dúvida (opcional)"
+      p-placeholder="Ex.: de onde tiro V1, VR e V2?"
+      [p-no-autocomplete]="true"
+      [formField]="doubt"
+      (p-change-model)="type($event)"
+      [p-label-text-wrap]="true"
+    />
+    <po-textarea
+      p-label="Prompt, já com os dados do seu voo"
+      [p-rows]="10"
+      [p-readonly]="true"
+      [p-label-text-wrap]="true"
+      [formField]="shownPrompt"
+    />
+    <p role="status">{{ message() }}</p>
+  </ng-template>
+  <po-button dialogActions p-kind="primary" p-label="Copiar prompt" (p-click)="copy()" />
+  <!-- Copies first, in case ChatGPT does not fill in the text from the link. -->
+  <po-link
+    dialogActions
+    class="chat"
+    p-label="Copiar e abrir ChatGPT"
+    [p-url]="link()"
+    [p-open-new-tab]="true"
+    (click)="copy()"
+  />
+  <po-button dialogActions p-label="Fechar" (p-click)="dialog.close()" />
+</app-dialog>

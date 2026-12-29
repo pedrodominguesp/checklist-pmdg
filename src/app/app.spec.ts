@@ -4,10 +4,14 @@ import { TestBed } from '@angular/core/testing';
 import referenceHtml from '../../737-800.html' with { loader: 'text' };
 import indexHtml from '../index.html' with { loader: 'text' };
 
+import { stubBrowserApis } from '../testing/browser-stubs';
+
 import { App } from './app';
 
 const TITLE = 'Boeing 737-800 PMDG';
 const SUBTITLE = 'Microsoft Flight Simulator';
+// The counter of a new flight, as the HTML writes it.
+const COUNTER = '0 de 245 itens feitos';
 const WARNING = 'Somente para simulação. Não use em voo real.';
 
 async function render(): Promise<HTMLElement> {
@@ -22,6 +26,7 @@ function parse(html: string): Document {
 
 describe('App', () => {
   beforeEach(() => {
+    stubBrowserApis();
     localStorage.clear();
     document.documentElement.className = '';
   });
@@ -30,7 +35,7 @@ describe('App', () => {
     const page = await render();
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe(TITLE);
-    expect(page.textContent).toContain(SUBTITLE);
+    expect(page.textContent).toContain(`${SUBTITLE} · ${COUNTER}`);
     expect(page.textContent).toContain(WARNING);
   });
 
@@ -38,7 +43,7 @@ describe('App', () => {
     const reference = parse(referenceHtml);
 
     expect(reference.querySelector('h1')?.textContent).toBe(TITLE);
-    // In the HTML the subtitle is followed by the item counter, an area not ported yet.
+    // In the HTML the counter is written by script after the subtitle.
     expect(reference.querySelector('header p')?.textContent).toBe(`${SUBTITLE} · `);
     expect(reference.body.textContent).toContain(WARNING);
   });
@@ -52,10 +57,16 @@ describe('App', () => {
     expect(index.querySelector('link[rel=icon]')?.getAttribute('href')).toBe('data:,');
   });
 
-  it('offers no control of an area that was not ported', async () => {
+  it('offers the controls of the HTML header, in the same order', async () => {
     const page = await render();
-    const controls = page.querySelectorAll('button, input, select, a[href]');
+    const tools = page.querySelectorAll('app-header .tools button, app-header .tools po-switch');
+    const names = [...tools].map((control) => control.textContent?.trim()).filter(Boolean);
+    const reference = [...parse(referenceHtml).querySelectorAll('.tools button')].map((button) =>
+      // The HTML writes the label of the go-around button and the counts by script.
+      button.textContent?.trim(),
+    );
 
-    expect([...controls].map((control) => control.textContent?.trim())).toEqual(['Tema claro']);
+    // Voice is left out: jsdom has no speech synthesis (IF-16).
+    expect(names).toEqual([...reference.filter((name) => name !== 'Voz'), 'Tema claro']);
   });
 });

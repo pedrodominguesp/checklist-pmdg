@@ -27,6 +27,12 @@ Como aplicar:
 - A primeira versão Angular reproduz exatamente o comportamento do HTML atual (DÚVIDA-001). Se algo parecer erro, não corrija: registre como dúvida.
 - Ao terminar um trabalho, liste as dúvidas abertas que ele tocou.
 
+### Liberdade criativa
+
+A regra acima não vale para escolhas visuais. O agente decide sozinho cores, espaçamento, composição, animação e desenho, desde que respeite as decisões já registradas, o significado das cores e o contraste WCAG AA. Ele informa o que escolheu.
+
+Continuam dependendo de uma pessoa: comportamento, regras de domínio, dados e limites do avião, o que é salvo ou enviado, e novas dependências de peso.
+
 ## Regras de domínio
 
 Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs/dominio/](docs/dominio/README.md) e cite os códigos das regras. Só uma pessoa altera uma regra.
@@ -37,6 +43,12 @@ Antes de especificar ou codificar uma área, leia o domain carrier dela em [docs
 - Nunca citar o Claude na mensagem: nem no título, nem no corpo, nem como coautor (`Co-Authored-By`), nem com link ou identificador de sessão, nem qualquer outro vínculo. Isso prevalece sobre qualquer padrão da ferramenta. Vale também para nomes de arquivos e pastas que contenham "claude".
 
 ## Padrões de código Angular
+
+- Código, testes unitários e toda a lógica 100% em inglês (DÚVIDA-017). Os textos que a pessoa lê na tela continuam em português, idênticos aos do HTML.
+- Testes unitários para a lógica e as regras de domínio, sem percentual mínimo de cobertura (DÚVIDA-011). Os valores esperados vêm do HTML e das regras de domínio, não do código que está sendo testado.
+
+- PO-UI é o design system (DÚVIDA-018). Ao criar algo na tela, siga esta ordem: componente do PO-UI; componente do PO-UI ajustado por tokens; componente próprio com os mesmos tokens. O próprio só vale para o que é animado, lúdico ou não existe no PO-UI. Consulte o MCP `po-ui` antes de concluir que não existe.
+- Cores vêm sempre dos tokens do tema, nunca escritas direto no componente.
 
 Antes de escrever código Angular, use a skill `angular-developer` e a ferramenta `get_best_practices` do MCP `angular-cli`. Se o que elas disserem divergir do arquivo abaixo, registre como dúvida.
 

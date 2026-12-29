@@ -13,6 +13,12 @@ Seguem o padrão das telas de cockpit e têm significado. Não são decoração.
 | Âmbar | Atenção |
 | Vermelho | Limite ou erro |
 
+## Decidido para a versão Angular
+
+- A paridade vale para o comportamento. A aparência segue o PO-UI, com tema próprio (DÚVIDA-018 e DÚVIDA-019).
+- As cores acima e seus significados são mantidos no tema escuro, que é o padrão.
+- Há também um tema claro, que não existe no HTML (DÚVIDA-020). Ele usa tons mais escuros das mesmas cores, com os mesmos significados. O branco de "pendente" vira a cor principal do texto.
+
 ## Regras
 
 | Código | Regra | Teste |
@@ -53,10 +59,10 @@ O perfil de altura de cada fase no desenho e a lista de pronúncia.
 
 ## Não inventar
 
-- Mudança de visual, cor, fonte ou texto durante a migração.
+- Mudança de texto, fonte ou significado de cor durante a migração.
 - Atalhos novos.
 - Correção de acessibilidade que altere o comportamento: informar e registrar como débito técnico (DÚVIDA-007).
 
 ## Dúvidas ligadas a esta área
 
-- DÚVIDA-014: uso sem internet depois da publicação.
+- DÚVIDA-014: uso sem internet depois da publicação. Adiada.

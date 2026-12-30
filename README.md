@@ -53,7 +53,7 @@ O uso de IA segue as recomendações de [angular.dev/ai](https://angular.dev/ai)
 
 ## Versão Angular
 
-**O checklist inteiro foi portado.** A versão Angular tem as mesmas funções do `737-800.html`, com os mesmos textos, mais o tema claro. O HTML continua no repositório como referência até a validação por uma pessoa.
+**O checklist inteiro foi portado.** A versão Angular tem as mesmas funções do `737-800.html`, com os mesmos textos, mais o tema claro. Ela foi validada visualmente pelo responsável pelo projeto em 29/12/2026. O HTML continua no repositório só como referência.
 
 Os dados salvos pela versão HTML não são lidos pela versão Angular: ela começa um voo novo.
 

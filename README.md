@@ -1,5 +1,7 @@
 # Checklist 737-800
 
+![Engenharia AI-Native, desenvolvimento com agentes autônomos: do domínio à especificação, aos agentes e à validação. Ao lado, a tela do checklist do Boeing 737-800.](docs/ai-native.png)
+
 Boas-vindas ao **Checklist 737-800**, um checklist interativo do Boeing 737-800 da PMDG para o Microsoft Flight Simulator, feito para acompanhar voos simulados do dia a dia, da preparação da cabine ao desligamento.
 
 > [!WARNING]

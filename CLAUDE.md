@@ -2,9 +2,9 @@
 
 ## O projeto
 
-- Hoje: [737-800.html](737-800.html), um HTML único com o checklist do Boeing 737-800 da PMDG para o Microsoft Flight Simulator, em português. Somente para simulação.
+- Origem: [737-800.html](737-800.html), um HTML único com o checklist do Boeing 737-800 da PMDG para o Microsoft Flight Simulator, em português. Somente para simulação.
 - Objetivo: transformar em uma aplicação Angular profissional, seguindo as recomendações de https://angular.dev/ai.
-- A aplicação Angular, em [src/](src/), tem o checklist inteiro portado. O HTML continua sendo a referência de comportamento até uma pessoa validar a versão Angular.
+- A aplicação Angular, em [src/](src/), tem o checklist inteiro portado e foi validada visualmente pelo responsável pelo projeto em 29/12/2026. O HTML continua no repositório como referência, e os testes de paridade o executam.
 - Testes unitários: `npm test -- --watch=false`. Lint: `npm run lint`. Compilação: `npm run build`.
 - Os dados do 737 em [src/app/aircraft/](src/app/aircraft/) são gerados do HTML por `node tools/generate-aircraft-data.mjs`. Não são editados à mão.
 - Testes do HTML atual: `node --test testes/interface.test.js`
